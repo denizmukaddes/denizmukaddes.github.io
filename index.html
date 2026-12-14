@@ -44,6 +44,29 @@
     .site-name { color: var(--ink); font-weight: 650; text-decoration: none; }
     .site-header nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 
+    .intro {
+      background: #263d35;
+      color: #fff4dd;
+      padding-block: clamp(2.5rem, 7vw, 6rem);
+    }
+
+    .intro .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+    }
+
+    .intro h1 { margin-block: .55rem 1rem; }
+    .intro-name { color: #ffe1a2; font-weight: 650; }
+    .intro-description { max-width: 34ch; }
+    .intro-role { margin-top: 1rem; color: #e6e5d4; font-size: .925rem; }
+    .intro a { color: #ffe1a2; display: inline-block; margin-top: 1rem; }
+    .intro a:focus-visible { outline-color: #ffe1a2; }
+    .intro-photos { display: grid; grid-template-columns: 1.1fr .9fr; gap: .75rem; align-items: end; }
+    .intro-photos img { display: block; width: 100%; height: auto; border-radius: 1.5rem .35rem; }
+    .intro-photos img:first-child { margin-bottom: 2rem; }
+
     main {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -60,8 +83,6 @@
       letter-spacing: -.045em;
     }
 
-    .profession { margin-top: 1.2rem; color: var(--accent); font-weight: 600; }
-    .university { margin-top: .2rem; color: var(--muted); }
     .about { margin-top: 2rem; }
     .about p { margin-top: .8rem; max-width: 55ch; }
 
@@ -122,39 +143,52 @@
 
     @media (max-width: 45rem) {
       main { grid-template-columns: 1fr; }
+      .intro .wrap { grid-template-columns: 1fr; }
+      .intro-photos { max-width: 32rem; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
+  <header id="ana-sayfa" class="site-header">
     <div class="wrap">
       <a class="site-name" href="#ana-sayfa">Deniz Mukaddes Türet</a>
       <nav aria-label="Ana menü">
+        <a href="#hakkimda-baslik">Hakkımda</a>
         <a href="#masal">Masal</a>
+        <a href="#kitap-baslik">Kitabım</a>
         <a href="#iletisim">İletişim</a>
       </nav>
     </div>
   </header>
 
-  <main id="ana-sayfa" class="wrap">
-    <section aria-labelledby="ad">
-      <h1 id="ad">Deniz Mukaddes Türet</h1>
-      <p class="profession">Veteriner Hekim</p>
-      <p class="university">Marmara Üniversitesi</p>
+  <section class="intro" aria-labelledby="ana-baslik">
+    <div class="wrap">
+      <div>
+        <p class="intro-name">Deniz Mukaddes Türet</p>
+        <h1 id="ana-baslik">Masal Anlatıcısı</h1>
+        <p class="intro-description">Kendi masallarımı yazıyor, çocuklara ve yetişkinlere müzik, kuklalar ve oyunlarla anlatıyorum.</p>
+        <p class="intro-role">Uzman Veteriner Hekim, Marmara Üniversitesi</p>
+        <a href="#masal">Masal bölümüne git</a>
+      </div>
+      <div class="intro-photos">
+        <img src="masal-enstrumanlar.jpg" width="1200" height="1600" alt="Kalimba ve ukulele ile Deniz" fetchpriority="high">
+        <img src="masal-parmak-kuklalari.jpg" width="1200" height="1600" alt="Hayvan figürlü parmak kuklalarıyla Deniz">
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
       <section class="about" aria-labelledby="hakkimda-baslik">
         <h2 id="hakkimda-baslik">Hakkımda</h2>
-        <p>Ben Deniz Mukaddes Türet. Marmara Üniversitesi’nde uzman veteriner hekim ve sorumlu yönetici olarak çalışıyorum. Aynı zamanda hikâye anlatıcısı ve sokak sanatçısıyım. Çocuk gelişimi eğitimim, çocuklarla kurduğum anlatımın bir parçası.</p>
+        <p>Ben Deniz Mukaddes Türet, masal anlatıcısı ve sokak sanatçısıyım. Çocuk gelişimi eğitimim, çocuklarla kurduğum anlatımın bir parçası. Marmara Üniversitesi’nde uzman veteriner hekim ve sorumlu yönetici olarak çalışıyorum.</p>
         <p>İlk masalımı sekiz yaşında yazdım. Adı “Green Crocodile” idi. Bugün kendi masallarımı çocuklara ve yetişkinlere anlatıyorum. Anlatırken kalimba, ukulele ve parmak kuklalarını kullanıyor, şarkı, ritim ve oyuna yer veriyorum.</p>
         <p>Üsküdar Mozaik Stüdyo’da yetişkinlere kendi yazdığım masalları anlattım. Kırmızı Şapka Atölyesi’nde çocuklar, dinledikleri masalı bir ressamın eşliğinde resme dönüştürdü. Ayrıca dört haftalık bir masal anlatıcılığı eğitimi verdim.</p>
         <p>Lindy Hop dansı yapıyorum ve evimi iki kedimle paylaşıyorum.</p>
       </section>
-    </section>
 
     <section id="masal" class="story" aria-labelledby="masal-baslik">
       <h2 id="masal-baslik">Masal</h2>
       <div class="story-photos">
-        <img src="masal-enstrumanlar.jpg" width="1200" height="1600" alt="Kalimba ve ukulele ile Deniz" decoding="async">
-        <img src="masal-parmak-kuklalari.jpg" width="1200" height="1600" alt="Hayvan figürlü parmak kuklalarıyla Deniz" decoding="async">
         <img src="masal-cocuklarla.jpg" width="1440" height="1440" alt="Çiçekli bir dekor önünde iki çocukla Deniz" decoding="async">
         <img src="sahilde-muzik.jpg" width="3060" height="4080" alt="Sahilde gitar eşliğinde mikrofonda Deniz" loading="lazy" decoding="async">
         <img src="adam-olacak-cocuk.jpg" width="3060" height="4080" alt="Adam Olacak Çocuk dekoru önünde el sallayan Deniz ve bir çocuk" loading="lazy" decoding="async">

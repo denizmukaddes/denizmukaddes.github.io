@@ -3,15 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Deniz Mukaddes Türet’in kişisel web sitesi.">
-  <title>Deniz Mukaddes Türet</title>
+  <meta name="description" content="Deniz Mukaddes Türet’in kişisel sitesi. Masallar, kitaplar, yaratıcı atölyeler, müzik ve doğayla kurduğumuz bağ üzerine.">
+  <link rel="canonical" href="https://denizmukaddes.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Deniz Mukaddes Türet">
+  <meta property="og:description" content="Doğanın bilgeliği, bilimin merakı, masalların dili…">
+  <meta property="og:url" content="https://denizmukaddes.github.io/">
+  <meta property="og:image" content="https://denizmukaddes.github.io/masal-enstrumanlar.jpg">
+  <title>Deniz Mukaddes Türet | Masallar, Atölyeler ve Sanat</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #faf8f4;
+      --paper: #f9f6ed;
       --ink: #242721;
       --muted: #55594f;
-      --accent: #345044;
+      --accent: #495237;
+      --earth: #765037;
       --line: #d9d8d0;
       --serif: Georgia, 'Times New Roman', serif;
     }
@@ -45,7 +53,7 @@
     .site-header nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 
     .intro {
-      background: #263d35;
+      background: #343e2c;
       color: #fff4dd;
       padding-block: clamp(2.5rem, 7vw, 6rem);
     }
@@ -58,10 +66,16 @@
     }
 
     .intro h1 { margin-block: .55rem 1rem; }
-    .intro-name { color: #ffe1a2; font-weight: 650; }
+    .intro-motto { color: #ffe1a2; font: italic clamp(1.25rem, 2.5vw, 1.8rem)/1.35 var(--serif); }
     .intro-description { max-width: 34ch; }
     .intro-role { margin-top: 1rem; color: #e6e5d4; font-size: .925rem; }
-    .intro a { color: #ffe1a2; display: inline-block; margin-top: 1rem; }
+    .intro a { color: #ffe1a2; }
+    .intro-links { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.25rem; }
+    .intro-description { margin-top: 1rem; }
+    .leaf-sprig { position: relative; display: block; width: 3rem; height: 1px; background: #d2ae68; transform: rotate(-20deg); margin: .65rem 0 1.6rem; }
+    .leaf-sprig::before, .leaf-sprig::after { content: ""; position: absolute; width: 1.05rem; height: .52rem; border: 1px solid #d2ae68; border-radius: 0 90% 0 90%; }
+    .leaf-sprig::before { left: .65rem; bottom: 1px; }
+    .leaf-sprig::after { right: .5rem; top: 1px; }
     .intro a:focus-visible { outline-color: #ffe1a2; }
     .intro-photos { display: grid; grid-template-columns: 1.1fr .9fr; gap: .75rem; align-items: end; }
     .intro-photos img { display: block; width: 100%; height: auto; border-radius: 1.5rem .35rem; }
@@ -83,8 +97,12 @@
       letter-spacing: -.045em;
     }
 
-    .about { margin-top: 2rem; }
-    .about p { margin-top: .8rem; max-width: 55ch; }
+    .about p, .content-block p, .story > p { margin-top: .8rem; max-width: 58ch; }
+    .content-block { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+    .content-block h3 { color: var(--earth); margin-top: 1rem; }
+    .content-block img { display: block; width: min(100%, 20rem); height: auto; margin-top: 1rem; border-radius: .5rem; }
+    .content-block a { display: inline-block; margin-top: .65rem; }
+    :is(section, h2)[id] { scroll-margin-top: 1.25rem; }
 
     .story {
       padding: clamp(1.5rem, 4.5vw, 3rem);
@@ -154,8 +172,9 @@
       <a class="site-name" href="#ana-sayfa">Deniz Mukaddes Türet</a>
       <nav aria-label="Ana menü">
         <a href="#hakkimda-baslik">Hakkımda</a>
-        <a href="#masal">Masal</a>
-        <a href="#kitap-baslik">Kitabım</a>
+        <a href="#kitap-baslik">Kitaplar ve Masallar</a>
+        <a href="#masal">Atölyeler</a>
+        <a href="#muzik">Müzik ve Sanat</a>
         <a href="#iletisim">İletişim</a>
       </nav>
     </div>
@@ -164,11 +183,14 @@
   <section class="intro" aria-labelledby="ana-baslik">
     <div class="wrap">
       <div>
-        <p class="intro-name">Deniz Mukaddes Türet</p>
-        <h1 id="ana-baslik">Masal Anlatıcısı</h1>
-        <p class="intro-description">Kendi masallarımı yazıyor, çocuklara ve yetişkinlere müzik, kuklalar ve oyunlarla anlatıyorum.</p>
-        <p class="intro-role">Uzman Veteriner Hekim, Marmara Üniversitesi</p>
-        <a href="#masal">Masal bölümüne git</a>
+        <span class="leaf-sprig" aria-hidden="true"></span>
+        <h1 id="ana-baslik">Deniz Mukaddes Türet</h1>
+        <p class="intro-motto">Doğanın bilgeliği, bilimin merakı, masalların dili…</p>
+        <p class="intro-description">Hoş geldin. Masallar yazıyor, müzikle anlatıyor ve doğayla kurduğumuz bağı merak ediyorum. Burada kitaplarımı ve birlikte hayal kurduğumuz atölyelerden anları paylaşıyorum.</p>
+        <div class="intro-links">
+          <a href="#kitap-baslik">Kitaplarımı keşfet</a>
+          <a href="#masal">Atölyelere göz at</a>
+        </div>
       </div>
       <div class="intro-photos">
         <img src="masal-enstrumanlar.jpg" width="1200" height="1600" alt="Kalimba ve ukulele ile Deniz" fetchpriority="high">
@@ -180,17 +202,17 @@
   <main class="wrap">
       <section class="about" aria-labelledby="hakkimda-baslik">
         <h2 id="hakkimda-baslik">Hakkımda</h2>
-        <p>Ben Deniz Mukaddes Türet, masal anlatıcısı ve sokak sanatçısıyım. Çocuk gelişimi eğitimim, çocuklarla kurduğum anlatımın bir parçası. Marmara Üniversitesi’nde uzman veteriner hekim ve sorumlu yönetici olarak çalışıyorum.</p>
+        <p>Ben Deniz. Merak ettiğim şeylerin peşinden bazen bir araştırmayla, bazen de bir masalla gidiyorum. Çocuk gelişimi eğitimim anlatıcılığıma eşlik ediyor. Marmara Üniversitesi’nde uzman veteriner hekim ve sorumlu yönetici olarak çalışıyorum.</p>
         <p>İlk masalımı sekiz yaşında yazdım. Adı “Green Crocodile” idi. Bugün kendi masallarımı çocuklara ve yetişkinlere anlatıyorum. Anlatırken kalimba, ukulele ve parmak kuklalarını kullanıyor, şarkı, ritim ve oyuna yer veriyorum.</p>
         <p>Üsküdar Mozaik Stüdyo’da yetişkinlere kendi yazdığım masalları anlattım. Kırmızı Şapka Atölyesi’nde çocuklar, dinledikleri masalı bir ressamın eşliğinde resme dönüştürdü. Ayrıca dört haftalık bir masal anlatıcılığı eğitimi verdim.</p>
         <p>Lindy Hop dansı yapıyorum ve evimi iki kedimle paylaşıyorum.</p>
       </section>
 
     <section id="masal" class="story" aria-labelledby="masal-baslik">
-      <h2 id="masal-baslik">Masal</h2>
+      <h2 id="masal-baslik">Atölyeler ve Etkinlikler</h2>
+      <p>Çocuklarla masalları resme ve oyuna dönüştürüyoruz. Yetişkinlerle ise kendi yazdığım masalları paylaşıyorum. Kırmızı Şapka Atölyesi’nde masalı müzik ve kuklalarla anlattım, çocuklar da hikâyeyi resmetti.</p>
       <div class="story-photos">
         <img src="masal-cocuklarla.jpg" width="1440" height="1440" alt="Çiçekli bir dekor önünde iki çocukla Deniz" decoding="async">
-        <img src="sahilde-muzik.jpg" width="3060" height="4080" alt="Sahilde gitar eşliğinde mikrofonda Deniz" loading="lazy" decoding="async">
         <img src="adam-olacak-cocuk.jpg" width="3060" height="4080" alt="Adam Olacak Çocuk dekoru önünde el sallayan Deniz ve bir çocuk" loading="lazy" decoding="async">
       </div>
       <section aria-labelledby="videolar-baslik">
@@ -204,8 +226,22 @@
         </figure>
       </section>
     </section>
+    <section class="content-block" aria-labelledby="kitap-baslik">
+      <h2 id="kitap-baslik">Kitaplarım ve Masallarım</h2>
+      <article>
+        <h3>Sevgili ChatGPT, Kitabın Adı Ne Olsun?</h3>
+        <p>Bir insanla yapay zekâ arasında kurulan diyaloğa odaklanan dijital kitabım.</p>
+        <a href="https://www.shopier.com/39699271">Kitabı Shopier’de incele</a>
+      </article>
+    </section>
+    <section id="muzik" class="content-block" aria-labelledby="muzik-baslik">
+      <h2 id="muzik-baslik">Müzik ve Sanat</h2>
+      <p>Kalimba, ukulele ve mızıkayı anlatılarıma katıyorum. Ritim ve hareket de masalların bir parçası. Lindy Hop dansı yapıyorum ve sokakta müzikle buluşmayı seviyorum.</p>
+      <img src="sahilde-muzik.jpg" width="3060" height="4080" alt="Sahilde gitar eşliğinde mikrofonda Deniz" loading="lazy" decoding="async">
+    </section>
     <section id="iletisim" class="contact" aria-labelledby="iletisim-baslik" tabindex="-1">
       <h2 id="iletisim-baslik">İletişim</h2>
+      <p>Atölye davetleri, etkinlikler ve iş birliği önerileri için e-posta ile ulaşabilirsin.</p>
       <dl class="contact-list">
         <div>
           <dt>Kurumsal e-posta</dt>
@@ -224,11 +260,6 @@
           <dd><a href="https://www.instagram.com/denizmukaddes/">@denizmukaddes</a></dd>
         </div>
       </dl>
-    </section>
-    <section aria-labelledby="kitap-baslik">
-      <h2 id="kitap-baslik">Kitabım</h2>
-      <p>Sevgili ChatGPT, Kitabın Adı Ne Olsun?</p>
-      <a href="https://www.shopier.com/39699271">Shopier’de incele</a>
     </section>
   </main>
 

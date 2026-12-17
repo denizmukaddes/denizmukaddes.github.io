@@ -145,9 +145,12 @@
     .feature .quote{border-left:2px solid #c6a67b;padding-left:1.25rem;font:italic clamp(1.25rem,2vw,1.55rem)/1.5 var(--serif);color:#ead5b5;margin-top:1.6rem}
     .feature a{color:#ead5b5}
     .music-layout figcaption{color:var(--muted);font-size:.8rem;margin-top:.65rem}
+    .about-copy{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(1.5rem,5vw,4.5rem)}
+    .about-copy figure{width:min(100%,30rem)}
+    .about-copy figcaption{font-size:.79rem;color:var(--muted);margin-top:.45rem}
     .about-copy h2{margin:.65rem 0 1.25rem}
     .about-copy .body-copy p{max-width:63ch}
-    .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.8rem 0 0}
+    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.8rem 0 0}
     .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 40%}
     .gallery figcaption{font-size:.79rem;color:var(--muted);margin-top:.45rem}
     .workshop-details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:clamp(1.5rem,4vw,3.75rem);align-items:center;margin-top:2rem;background:var(--white);padding:clamp(1.25rem,3vw,2.5rem)}
@@ -174,7 +177,7 @@
     footer{padding:1.35rem 0;font-size:.8rem;color:var(--muted)}
     footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
     @media(max-width:65rem){.header-inner{align-items:flex-start;flex-direction:column;padding-block:1.2rem;gap:.85rem}nav{justify-content:flex-start}.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:48rem){.wrap{width:min(100% - 2rem,76rem)}.hero-inner,.section-heading,.feature-inner,.workshop-details,.music-layout{grid-template-columns:1fr}.hero h1{max-width:12ch}.hero .portrait{max-width:32rem}.section-heading{align-items:start;margin-bottom:1.5rem}.book-grid{grid-template-columns:1fr}.book{min-height:0}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery figure:last-child{grid-column:auto}.music-layout img{max-width:30rem}.header-inner{min-height:0}.brand-name{font-size:1.3rem}nav{font-size:.84rem;gap:.2rem .9rem}.feature h2{max-width:18ch}}
+    @media(max-width:48rem){.wrap{width:min(100% - 2rem,76rem)}.hero-inner,.section-heading,.feature-inner,.about-copy,.workshop-details,.music-layout{grid-template-columns:1fr}.hero h1{max-width:12ch}.hero .portrait{max-width:32rem}.section-heading{align-items:start;margin-bottom:1.5rem}.book-grid{grid-template-columns:1fr}.book{min-height:0}.music-layout img{max-width:30rem}.header-inner{min-height:0}.brand-name{font-size:1.3rem}nav{font-size:.84rem;gap:.2rem .9rem}.feature h2{max-width:18ch}}
     @media(max-width:26rem){.contact-grid,.gallery{grid-template-columns:1fr}.hero h1{font-size:2.9rem}.actions{align-items:flex-start;flex-direction:column}.book{padding:1.4rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -252,7 +255,7 @@
     .portrait img{aspect-ratio:3/4}
     .stage-photo img{aspect-ratio:2048/1151}
     .gallery img[src="masal-cocuklarla.jpg"]{aspect-ratio:1}
-    .gallery img[src="adam-olacak-cocuk.jpg"],.gallery img[src="masal-parmak-kuklalari.jpg"]{aspect-ratio:3/4}
+    .gallery img[src="adam-olacak-cocuk.jpg"]{aspect-ratio:3/4}
     .feature-media video{width:min(100%,262.5px);aspect-ratio:636/848;height:auto;max-height:none}
     .workshop-videos video,.workshop-details video{width:min(100%,216.66px);aspect-ratio:480/864;height:auto;max-height:none}
     .event-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem;margin:1.6rem 0 1.5rem}
@@ -358,6 +361,10 @@
     
     <section class="section" id="hakkimda" aria-labelledby="hakkimda-baslik">
       <div class="wrap about-copy">
+        <figure>
+          <picture><source type="image/webp" srcset="assets/seo/masal-parmak-kuklalari-480.webp 480w, assets/seo/masal-parmak-kuklalari-800.webp 800w, assets/seo/masal-parmak-kuklalari-1200.webp 1200w" sizes="(max-width: 48rem) min(calc(100vw - 2rem), 30rem), (max-width: 80rem) 39vw, 480px"><img src="masal-parmak-kuklalari.jpg" width="1200" height="1600" alt="Deniz Mukaddes, hayvan figürlü parmak kuklalarıyla" loading="lazy" decoding="async"></picture>
+          <figcaption>Masallar ve parmak kuklaları</figcaption>
+        </figure>
         <div>
           <p class="eyebrow">Yazar · Masal anlatıcısı · Veteriner hekim · Müzisyen</p>
           <h2 id="hakkimda-baslik">Hakkımda</h2>
@@ -513,16 +520,12 @@
         </article>
         <div class="gallery">
           <figure>
-            <picture><source type="image/webp" srcset="assets/seo/masal-cocuklarla-480.webp 480w, assets/seo/masal-cocuklarla-800.webp 800w, assets/seo/masal-cocuklarla-1200.webp 1200w" sizes="(max-width: 26rem) calc(100vw - 2rem), (max-width: 48rem) 46vw, (max-width: 80rem) 31vw, 395px"><img src="masal-cocuklarla.jpg" width="1440" height="1440" alt="Masal anlatıcısı Deniz Mukaddes, çiçekli dekor önünde iki çocukla" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/webp" srcset="assets/seo/masal-cocuklarla-480.webp 480w, assets/seo/masal-cocuklarla-800.webp 800w, assets/seo/masal-cocuklarla-1200.webp 1200w" sizes="(max-width: 26rem) calc(100vw - 2rem), (max-width: 48rem) 46vw, (max-width: 80rem) 48vw, 600px"><img src="masal-cocuklarla.jpg" width="1440" height="1440" alt="Masal anlatıcısı Deniz Mukaddes, çiçekli dekor önünde iki çocukla" loading="lazy" decoding="async"></picture>
             <figcaption>Çocuklarla masal buluşmaları</figcaption>
           </figure>
           <figure>
-            <picture><source type="image/webp" srcset="assets/seo/adam-olacak-cocuk-480.webp 480w, assets/seo/adam-olacak-cocuk-800.webp 800w, assets/seo/adam-olacak-cocuk-1200.webp 1200w" sizes="(max-width: 26rem) calc(100vw - 2rem), (max-width: 48rem) 46vw, (max-width: 80rem) 31vw, 395px"><img src="adam-olacak-cocuk.jpg" width="3060" height="4080" alt="Adam Olacak Çocuk dekoru önünde el sallayan Deniz ve bir çocuk" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/webp" srcset="assets/seo/adam-olacak-cocuk-480.webp 480w, assets/seo/adam-olacak-cocuk-800.webp 800w, assets/seo/adam-olacak-cocuk-1200.webp 1200w" sizes="(max-width: 26rem) calc(100vw - 2rem), (max-width: 48rem) 46vw, (max-width: 80rem) 48vw, 600px"><img src="adam-olacak-cocuk.jpg" width="3060" height="4080" alt="Adam Olacak Çocuk dekoru önünde el sallayan Deniz ve bir çocuk" loading="lazy" decoding="async"></picture>
             <figcaption>Adam Olacak Çocuk</figcaption>
-          </figure>
-          <figure>
-            <picture><source type="image/webp" srcset="assets/seo/masal-parmak-kuklalari-480.webp 480w, assets/seo/masal-parmak-kuklalari-800.webp 800w, assets/seo/masal-parmak-kuklalari-1200.webp 1200w" sizes="(max-width: 26rem) calc(100vw - 2rem), (max-width: 48rem) 46vw, (max-width: 80rem) 31vw, 395px"><img src="masal-parmak-kuklalari.jpg" width="1200" height="1600" alt="Deniz Mukaddes, hayvan figürlü parmak kuklalarıyla" loading="lazy" decoding="async"></picture>
-            <figcaption>Masallar ve parmak kuklaları</figcaption>
           </figure>
         </div>
       </div>

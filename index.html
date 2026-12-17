@@ -110,6 +110,22 @@
     @media(max-width:48rem){.wrap{width:min(100% - 2rem,76rem)}.hero-inner,.section-heading,.feature-inner,.about-grid,.workshop-details,.music-layout,.nature-grid{grid-template-columns:1fr}.hero h1{max-width:12ch}.hero .portrait{max-width:32rem}.section-heading{align-items:start;margin-bottom:1.5rem}.book-grid{grid-template-columns:1fr}.book{min-height:0}.about-visual{order:2;max-width:30rem}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery figure:last-child{grid-column:auto}.music-layout img{max-width:30rem}.header-inner{min-height:0}.brand-name{font-size:1.3rem}nav{font-size:.84rem;gap:.2rem .9rem}.feature h2{max-width:18ch}}
     @media(max-width:26rem){.contact-grid,.gallery{grid-template-columns:1fr}.hero h1{font-size:2.9rem}.actions{align-items:flex-start;flex-direction:column}.book{padding:1.4rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+    /* Bilimsel yayınlar */
+    .publication-details{background:var(--white);border:1px solid var(--line);padding:clamp(1rem,3vw,2rem)}
+    .publication-details summary{cursor:pointer;font-weight:650;color:var(--green);padding:.3rem 0}
+    .publication-list{list-style:none;padding:0;margin:1.25rem 0 0}
+    .publication-list li{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:1rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+    .pub-year{color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+    .pub-title{display:block;font-size:1rem;font-weight:650;line-height:1.45;overflow-wrap:anywhere;text-decoration:none}
+    .pub-title:hover{text-decoration:underline}
+    .pub-journal{display:block;margin-top:.35rem;color:var(--muted);font-size:.88rem}
+    .pub-role{display:block;margin-top:.25rem;font-size:.8rem;font-weight:650;color:var(--olive)}
+    .pub-thesis{margin-top:1.5rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+    .pub-thesis h3{margin-bottom:1rem;font-size:1.4rem}
+    .pub-profiles{display:flex;flex-wrap:wrap;gap:.65rem 1.3rem;font-size:.9rem;margin-top:1.25rem}
+    .pub-profiles a{font-weight:600}
+    @media(max-width:36rem){.publication-list li{grid-template-columns:1fr;gap:.3rem}}
   </style>
 </head>
 <body>
@@ -122,6 +138,7 @@
         <a href="#cemberimdeki-vahsi-esekler">Çemberimdeki Vahşi Eşekler</a>
         <a href="#masal">Buluşmalar</a>
         <a href="#doga-insan">Doğa ve İnsan</a>
+        <a href="#bilimsel-calismalar">Yayınlar</a>
         <a href="#muzik">Müzik ve Sanat</a>
         <a href="#hakkimda-baslik">Hakkımda</a>
         <a href="#iletisim">İletişim</a>
@@ -215,10 +232,81 @@
             <h3>Yaşam ve dönüşüm</h3>
             <p class="body-copy">Doğayla kurduğumuz bağ, insan davranışları ve birlikte yaşam üzerine merak ettiklerim, anlattığım masallara ve yazdığım metinlere de eşlik ediyor.</p>
           </article>
-          <article id="bilimsel-calismalar" aria-labelledby="bilim-baslik">
-            <h3 id="bilim-baslik">Bilimsel çalışmalar</h3>
-            <p class="body-copy">Veteriner hekimlik ve bilimsel araştırma, mesleki yaşamımın bir parçası. Marmara Üniversitesi’nde yürüttüğüm mesleki çalışmaların yanı sıra bilimsel yayınlarıma da burada yer vereceğim.</p>
+          <article>
+            <h3>Bilimsel çalışmalar</h3>
+            <p class="body-copy">Veteriner hekimlik ve bilimsel araştırma, mesleki yaşamımın bir parçası.</p>
+            <p class="links"><a href="#bilimsel-calismalar">Bilimsel yayınlarımı incele →</a></p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="bilimsel-calismalar" class="section" aria-labelledby="bilim-baslik">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="bilim-baslik">Bilimsel yayınlar</h2>
+          <p>Veteriner hekimlik, deneysel araştırmalar ve yaşam bilimleri alanındaki yayımlanmış makalelerim ve yüksek lisans tezim.</p>
+        </div>
+        <details class="publication-details">
+          <summary>11 bilimsel makale ve 1 yüksek lisans tezini görüntüle</summary>
+          <ul class="publication-list">
+          <li>
+            <span class="pub-year">2026</span>
+            <div><a class="pub-title" href="https://doi.org/10.1007/s44411-026-00619-w">Mespilus germanica L. Fruit Extract Mitigates Experimental Colitis by Modulating Inflammation and Apoptosis in Rats <span aria-hidden="true">↗</span></a><span class="pub-journal">Bratislava Medical Journal</span><span class="pub-role">Birinci ve sorumlu yazar</span></div>
+          </li>
+          <li>
+            <span class="pub-year">2026</span>
+            <div><a class="pub-title" href="https://doi.org/10.1038/s41443-025-01106-6">Astaxanthin mitigates radiation-induced erectile dysfunction: protective effects on corpus cavernosum in a rat model <span aria-hidden="true">↗</span></a><span class="pub-journal">International Journal of Impotence Research</span></div>
+          </li>
+          <li>
+            <span class="pub-year">2026</span>
+            <div><a class="pub-title" href="https://doi.org/10.1016/j.ijbiomac.2025.149333">Tideglusib-loaded chitosan-incorporated bacterial cellulose hydrogel for enhanced palatal wound healing <span aria-hidden="true">↗</span></a><span class="pub-journal">International Journal of Biological Macromolecules</span></div>
+          </li>
+          <li>
+            <span class="pub-year">2025</span>
+            <div><a class="pub-title" href="https://doi.org/10.33483/jfpau.1582539">Origanum onites L. ethanolic extract alleviates acetic acid-induced ulcerative colitis in rats by regulating oxidant, inflammatory, and apoptotic markers <span aria-hidden="true">↗</span></a><span class="pub-journal">Journal of Faculty of Pharmacy of Ankara University</span></div>
+          </li>
+          <li>
+            <span class="pub-year">2025</span>
+            <div><a class="pub-title" href="https://ammspub.com/index.php/amms/article/view/149">Evaluation of Active Compounds of Sideritis Trojana Ethanolic Extract and Their Protective Effects in Rats with Acetic Acid-Induced Ulcerative Colitis <span aria-hidden="true">↗</span></a><span class="pub-journal">Annals of Medicine and Medical Sciences</span></div>
+          </li>
+          <li>
+            <span class="pub-year">2025</span>
+            <div><a class="pub-title" href="https://doi.org/10.1155/jfbc/6245901">Thymus longicaulis subsp. chaubardii Ethanolic Extract Ameliorates Acetic Acid–Induced Rat Ulcerative Colitis Model by Inhibiting Oxidative Stress, Inflammation, and Apoptosis <span aria-hidden="true">↗</span></a><span class="pub-journal">Journal of Food Biochemistry</span></div>
+          </li>
+          <li>
+            <span class="pub-year">2025</span>
+            <div><a class="pub-title" href="https://doi.org/10.1007/s10266-024-00973-7">Histological evaluation of different concentrations of hyaluronic-acid-added zinc oxide eugenol on rat molar pulp <span aria-hidden="true">↗</span></a><span class="pub-journal">Odontology</span></div>
+          </li>
+          <li>
+            <span class="pub-year">2024</span>
+            <div><a class="pub-title" href="https://doi.org/10.26650/eurjbiol.2024.1550119">Sideritis perfoliata Ethanolic Extract Mitigates Acetic Acid-Induced Ulcerative Colitis in Rats <span aria-hidden="true">↗</span></a><span class="pub-journal">European Journal of Biology</span></div>
+          </li>
+          <li>
+            <span class="pub-year">2023</span>
+            <div><a class="pub-title" href="https://doi.org/10.29228/erd.48">Bakteriyel Selüloz Tabanlı Hidrojel Taşıyıcı ile Topikal Uygulanan Tideglusib’in Sıçanlarda Oluşturulan Palatinal Yaranın İyileşmesi Üzerine Etkisinin Makroskobik Değerlendirmesi: Bir Öncül Çalışma <span aria-hidden="true">↗</span></a><span class="pub-journal">European Journal of Research in Dentistry</span></div>
+          </li>
+          <li>
+            <span class="pub-year">2023</span>
+            <div><a class="pub-title" href="https://doi.org/10.35440/hutfd.1187636">Algan Hemostatik Ajan’ın Sıçan Renal Ven İnsizyon Modelinde Hemostatik Etkinliği <span aria-hidden="true">↗</span></a><span class="pub-journal">Harran Üniversitesi Tıp Fakültesi Dergisi</span></div>
+          </li>
+          <li>
+            <span class="pub-year">2022</span>
+            <div><a class="pub-title" href="https://doi.org/10.28982/josam.1017655">Effects of Algan hemostatic agent foam in rat femoral artery injury model: A randomized animal trial <span aria-hidden="true">↗</span></a><span class="pub-journal">Journal of Surgery and Medicine</span></div>
+          </li>
+          </ul>
+          <div class="pub-thesis">
+            <h3>Yüksek lisans tezi</h3>
+            <ul class="publication-list">
+              <li><span class="pub-year">2025</span><div><a class="pub-title" href="https://avesis.istanbul.edu.tr/yonetilen-tez/f4d71ca3-8580-4d40-bbfc-118259892f13/sicanlarda-deneysel-kolit-modelinde-mespilus-germanica-l-musmula-meyvesinin-olasi-tedavi-edici-etkisinin-arastirilmasi">Sıçanlarda Deneysel Kolit Modelinde Mespilus Germanica L. (Muşmula) Meyvesinin Olası Tedavi Edici Etkisinin Araştırılması <span aria-hidden="true">↗</span></a><span class="pub-journal">İstanbul Üniversitesi, Aziz Sancar Deneysel Tıp Araştırma Enstitüsü</span></div></li>
+            </ul>
+          </div>
+        </details>
+        <div class="pub-profiles">
+          <a href="https://orcid.org/0000-0003-1989-9637">ORCID ↗</a>
+          <a href="https://openalex.org/authors/A5029965004">OpenAlex ↗</a>
+          <a href="https://dergipark.org.tr/tr/pub/@denizmukaddes_turet">DergiPark ↗</a>
+          <a href="https://www.researchgate.net/profile/Deniz-Tueret">ResearchGate ↗</a>
         </div>
       </div>
     </section>

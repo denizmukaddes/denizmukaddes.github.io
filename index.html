@@ -146,6 +146,14 @@
       .nature-grid article,.nature-photo{grid-column:1;grid-row:auto}
       .nature-photo{justify-self:start}
     }
+  
+    /* Atölye videoları: orijinal en-boy oranlarıyla, yan yana. */
+    .workshop-details{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+    .workshop-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+    .workshop-videos .video-panel{min-width:0}
+    .workshop-videos video{width:auto;max-width:100%;height:auto;max-height:390px;object-fit:contain}
+    @media(max-width:48rem){.workshop-details{grid-template-columns:1fr}}
+    @media(max-width:32rem){.workshop-videos{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -365,13 +373,22 @@
             <p>Kırmızı Şapka Atölyesi’nde masalı müzik ve kuklalarla anlattım. Çocuklar dinledikleri masalı bir ressamın eşliğinde resme dönüştürdüler.</p>
             <p class="links"><a href="https://www.youtube.com/@masalci_fare">YouTube’da daha fazlası ↗</a></p>
           </div>
-          <figure class="video-panel">
+          <div class="workshop-videos">
+            <figure class="video-panel">
             <video controls playsinline preload="metadata" width="480" height="864" aria-label="Masal ve Resim Atölyesi videosu">
               <source src="masal-ve-resim-atolyesi.mp4" type="video/mp4">
               <a href="masal-ve-resim-atolyesi.mp4">Videoyu aç</a>
             </video>
             <figcaption>Masal ve Resim Atölyesi</figcaption>
           </figure>
+            <figure class="video-panel">
+              <video controls playsinline preload="metadata" width="636" height="848" aria-label="Masal performansı videosu">
+                <source src="masal-performansi.mp4" type="video/mp4">
+                <a href="masal-performansi.mp4">Videoyu aç</a>
+              </video>
+              <figcaption>Masal performansı</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>

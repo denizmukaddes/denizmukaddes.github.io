@@ -129,6 +129,23 @@
     .feature-in-workshops{margin:2rem 0;padding-block:clamp(1.7rem,4vw,3rem)}
     .feature-in-workshops .wrap{width:calc(100% - 2.5rem)}
     .feature-in-workshops h2{font-size:clamp(2rem,4vw,3.1rem)}
+
+    /* Fotoğrafların doğal boyut oranları korunur. */
+    .portrait img,.about-visual img,.gallery img,.music-layout img,.nature-photo img,.stage-photo img{
+      display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;
+    }
+    .gallery{align-items:start}
+    .nature-grid{grid-template-columns:minmax(0,1fr) minmax(0,.72fr);align-items:start;gap:1.5rem 5rem}
+    .nature-grid article{grid-column:1}
+    .nature-photo{grid-column:2;grid-row:1 / span 2;width:min(100%,23rem);justify-self:center}
+    .nature-photo figcaption{font-size:.8rem;color:var(--muted);margin-top:.5rem}
+    .stage-photo{grid-column:1/-1;width:100%}
+    .stage-photo figcaption{font-size:.8rem;color:#cbd8cb;margin-top:.5rem}
+    @media(max-width:48rem){
+      .nature-grid{grid-template-columns:1fr;gap:1.5rem}
+      .nature-grid article,.nature-photo{grid-column:1;grid-row:auto}
+      .nature-photo{justify-self:start}
+    }
   </style>
 </head>
 <body>
@@ -224,6 +241,10 @@
             <p class="body-copy">Veteriner hekimlik ve bilimsel araştırma, mesleki yaşamımın bir parçası.</p>
             <p class="links"><a href="#bilimsel-calismalar">Bilimsel yayınlarımı incele →</a></p>
           </article>
+          <figure class="nature-photo">
+            <img src="veterinerlik.webp" width="768" height="1024" alt="Veteriner hekim önlüğüyle, taşıma çantasında bir tavşanla Deniz Mukaddes" loading="lazy" decoding="async">
+            <figcaption>Veteriner hekimlikten bir kare.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -317,6 +338,10 @@
           <p class="quote">“Anırmak yasak, dinlemek esas.”</p>
           <p class="links"><a href="#masal">Buluşmalar ve etkinlikler →</a></p>
         </div>
+        <figure class="stage-photo">
+          <img src="sahne.webp" width="2048" height="1151" alt="Sıcak sahne ışıkları altında Deniz Mukaddes" loading="lazy" decoding="async">
+          <figcaption>Sahneden bir an.</figcaption>
+        </figure>
       </div>
     </section>
         <h3>Çocuklarla masal atölyeleri</h3>

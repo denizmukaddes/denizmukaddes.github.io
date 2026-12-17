@@ -251,6 +251,24 @@
     button.button{font-family:var(--sans);line-height:1.5;cursor:pointer;text-align:left}
     button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--copper);outline-offset:4px}
     .hero-intro{max-width:50ch!important}
+    .card-callout{
+      display:grid;grid-template-columns:clamp(3.75rem,12vw,6.25rem) minmax(0,1fr) auto;
+      align-items:center;gap:clamp(.55rem,2vw,1rem);width:min(100%,29rem);
+      margin-top:1.5rem;padding:.65rem .85rem .65rem .65rem;
+      border:2px solid #923d26;border-radius:.8rem;background:#ffdda1;
+      color:#442918;text-decoration:none;box-shadow:0 4px 0 #923d26;
+    }
+    .card-callout:hover{background:#ffcf80}
+    .card-callout-title{display:block;font:700 clamp(1.22rem,2.5vw,1.65rem)/1.12 var(--serif)}
+    .card-callout-hint{display:block;margin-top:.18rem;color:#7e321e;font-weight:750}
+    .card-callout-arrow{
+      position:relative;display:grid;place-items:center;width:2.25rem;height:2.25rem;
+      border-radius:50%;background:#923d26;color:#fffdf8;
+    }
+    .card-callout-arrow::before,.card-callout-arrow::after{content:"";position:absolute}
+    .card-callout-arrow::before{width:1rem;height:2px;background:currentColor;transform:rotate(45deg)}
+    .card-callout-arrow::after{width:.6rem;height:.6rem;border-right:2px solid;border-bottom:2px solid;transform:translate(.06rem,.06rem)}
+    .card-callout + .hero-actions{margin-top:1rem}
     .hero-actions{gap:.65rem;align-items:stretch}
     .hero-actions .button{justify-content:center}
     .portrait img{aspect-ratio:3/4}
@@ -347,10 +365,17 @@
             <p>Şimdi yazıyor, araştırıyor, şarkılar söylüyor ve masallar anlatıyorum.</p>
             <p><em>Bazen çocuklara, bazen büyüdüğünü zannedenlere…</em></p>
           </div>
+          <a class="card-callout" href="#esek-kartlari">
+            <img src="assets/kartlar/aceleci-resim.png" width="720" height="500" alt="" decoding="async">
+            <span>
+              <span class="card-callout-title">Bir eşek kartı çek</span>
+              <span class="card-callout-hint">Dene!</span>
+            </span>
+            <span class="card-callout-arrow" aria-hidden="true"></span>
+          </a>
           <div class="actions hero-actions">
             <a class="button" href="https://www.youtube.com/watch?v=X9HQeDb62nw">Bir masal dinle</a>
             <a class="button button-outline" href="#kitap-baslik">Kitaplarımı keşfet</a>
-            <a class="button button-outline" href="#esek-kartlari">Bir eşek kartı çek</a>
           </div>
         </div>
         <figure class="portrait">

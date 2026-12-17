@@ -158,6 +158,8 @@
     .links a{font-weight:600}
     .music-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:2rem 4.5rem;align-items:center}
     .music-layout h2{margin:0 0 1rem}
+    .music-layout .video-panel{margin-top:1.5rem}
+    .music-layout video{width:min(100%,16rem);max-height:none}
     .music-layout img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:center 38%}
     .contact{background:var(--deep);color:var(--white);padding-block:clamp(3.3rem,6vw,5rem)}
     .contact h2{margin-bottom:.8rem}
@@ -597,6 +599,12 @@
           <h2 id="muzik-baslik">Müzik ve Sanat</h2>
           <p class="body-copy">Kalimba, ukulele ve mızıkayı anlatılarıma katıyorum. Ritim ve hareket de masallarımın bir parçası. Lindy Hop dansı yapıyor, sokakta müzikle buluşmayı seviyorum.</p>
           <p class="links"><a href="https://www.instagram.com/denizmukaddes/">Instagram’da buluşalım ↗</a></p>
+          <figure class="video-panel">
+            <video controls playsinline preload="none" poster="assets/seo/muzik-ve-sanat-kapak.webp" width="576" height="1024" aria-label="Müzik ve Sanat videosu">
+              <source src="assets/muzik-ve-sanat.mp4" type="video/mp4">
+              <a href="assets/muzik-ve-sanat.mp4">Videoyu aç</a>
+            </video>
+          </figure>
         </div>
         <figure>
           <picture><source type="image/webp" srcset="assets/seo/sahilde-muzik-480.webp 480w, assets/seo/sahilde-muzik-800.webp 800w, assets/seo/sahilde-muzik-1200.webp 1200w" sizes="(max-width: 48rem) min(calc(100vw - 2rem), 30rem), (max-width: 80rem) 41vw, 482px"><img src="sahilde-muzik.jpg" width="3060" height="4080" alt="Sahilde gitar eşliğinde mikrofonda müzik yapan Deniz Mukaddes Türet" loading="lazy" decoding="async"></picture>

@@ -154,6 +154,15 @@
     .workshop-videos video{width:auto;max-width:100%;height:auto;max-height:390px;object-fit:contain}
     @media(max-width:48rem){.workshop-details{grid-template-columns:1fr}}
     @media(max-width:32rem){.workshop-videos{grid-template-columns:1fr}}
+  
+    /* Yetişkin masalı: daha küçük sahne fotoğrafı ve performans videosu. */
+    .feature-media{grid-column:1/-1;width:min(100%,53rem);justify-self:center;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(1.25rem,3vw,2.25rem);align-items:center}
+    .feature-media .stage-photo{grid-column:auto;width:100%;max-width:35rem;justify-self:center}
+    .feature-media .video-panel{min-width:0}
+    .feature-media video{width:auto;max-width:100%;height:auto;max-height:350px;object-fit:contain}
+    .feature-media .video-panel figcaption{font-size:.8rem;font-weight:400;color:#cbd8cb;text-align:center}
+    .workshop-details{grid-template-columns:minmax(0,1fr) minmax(0,.75fr)}
+    @media(max-width:48rem){.feature-media,.workshop-details{grid-template-columns:1fr}.feature-media video{max-height:360px}}
   </style>
 </head>
 <body>
@@ -346,10 +355,19 @@
           <p class="quote">“Anırmak yasak, dinlemek esas.”</p>
           <p class="links"><a href="#masal">Buluşmalar ve etkinlikler →</a></p>
         </div>
-        <figure class="stage-photo">
+        <div class="feature-media">
+          <figure class="stage-photo">
           <img src="sahne.webp" width="2048" height="1151" alt="Sıcak sahne ışıkları altında Deniz Mukaddes" loading="lazy" decoding="async">
           <figcaption>Sahneden bir an.</figcaption>
         </figure>
+          <figure class="video-panel">
+              <video controls playsinline preload="metadata" width="636" height="848" aria-label="Çemberimdeki Vahşi Eşekler performans videosu">
+                <source src="masal-performansi.mp4" type="video/mp4">
+                <a href="masal-performansi.mp4">Videoyu aç</a>
+              </video>
+              <figcaption>Çemberimdeki Vahşi Eşekler performansı</figcaption>
+            </figure>
+        </div>
       </div>
     </section>
         <h3>Çocuklarla masal atölyeleri</h3>
@@ -373,22 +391,13 @@
             <p>Kırmızı Şapka Atölyesi’nde masalı müzik ve kuklalarla anlattım. Çocuklar dinledikleri masalı bir ressamın eşliğinde resme dönüştürdüler.</p>
             <p class="links"><a href="https://www.youtube.com/@masalci_fare">YouTube’da daha fazlası ↗</a></p>
           </div>
-          <div class="workshop-videos">
-            <figure class="video-panel">
+          <figure class="video-panel">
             <video controls playsinline preload="metadata" width="480" height="864" aria-label="Masal ve Resim Atölyesi videosu">
               <source src="masal-ve-resim-atolyesi.mp4" type="video/mp4">
               <a href="masal-ve-resim-atolyesi.mp4">Videoyu aç</a>
             </video>
             <figcaption>Masal ve Resim Atölyesi</figcaption>
           </figure>
-            <figure class="video-panel">
-              <video controls playsinline preload="metadata" width="636" height="848" aria-label="Masal performansı videosu">
-                <source src="masal-performansi.mp4" type="video/mp4">
-                <a href="masal-performansi.mp4">Videoyu aç</a>
-              </video>
-              <figcaption>Masal performansı</figcaption>
-            </figure>
-          </div>
         </div>
       </div>
     </section>

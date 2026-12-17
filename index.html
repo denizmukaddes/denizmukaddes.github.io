@@ -113,6 +113,8 @@
     .hero{padding-block:clamp(2.5rem,5.5vw,5.25rem);overflow:hidden}
     .hero-inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr);align-items:center;gap:clamp(2.25rem,7vw,6.5rem)}
     .hero h1{font:400 clamp(3.1rem,6.7vw,6.3rem)/.99 var(--serif);letter-spacing:-.06em;margin:.8rem 0 1.55rem;max-width:11ch}
+    .hero-ornament{width:3.5rem;height:auto;margin-bottom:.9rem;background:var(--deep);border-radius:50%;padding:.2rem}
+    .heading-ornament{display:inline-block;width:1.1em;height:auto;vertical-align:middle;margin-inline-start:.15em;transform:rotate(12deg)}
     .hero .motto{font:italic clamp(1.25rem,2.2vw,1.7rem)/1.4 var(--serif);color:var(--copper);max-width:30ch}
     .hero .intro{margin-top:1.1rem;max-width:42ch;color:var(--muted)}
     .actions{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.45rem;margin-top:1.75rem}
@@ -322,6 +324,7 @@
         <a href="#hakkimda-baslik">Hakkımda</a>
         <a href="#kitap-baslik">Kitaplarım ve Masallarım</a>
         <a href="#masal">Buluşmalar ve Atölyeler</a>
+        <a href="#bilimsel-calismalar">Bilimsel Çalışmalar</a>
         <a href="#muzik">Müzik ve Sanat</a>
         <a href="#iletisim">İletişim</a>
       </nav>
@@ -331,6 +334,7 @@
     <section class="hero" aria-labelledby="ana-baslik">
       <div class="wrap hero-inner">
         <div>
+          <img class="hero-ornament" src="assets/hayat-agaci.png" width="192" height="192" alt="">
           <p class="eyebrow">Doğa · İnsan · Sanat</p>
           <h1 id="ana-baslik">Deniz Mukaddes Türet</h1>
           <p class="motto">Doğanın bilgeliği, bilimin merakı, masalların dili…</p>
@@ -377,13 +381,15 @@
           <article class="book">
             <p class="eyebrow">Dijital kitap</p>
             <h3>Sevgili ChatGPT, Kitabın Adı Ne Olsun?</h3>
-            <p>Bir insanla yapay zekâ arasında kurulan diyaloğa odaklanan dijital kitabım.</p>
+            <p>Bir kitabın adını yapay zekâya sorarsam, acaba konu nerelere varır? 2025 yılında yazdığım bu dijital kitap, adını da aldığı o soruyla başlıyor. Peki, kitabın adını kim koydu dersin?</p>
+            <p>2026 kitabım da bu hafta çıkacak.</p>
             <a class="text-link" href="https://www.shopier.com/39699271">Shopier’de incele <span aria-hidden="true">↗</span></a>
           </article>
           <article class="book donkey">
             <p class="eyebrow">Masal ve interaktif anlatım</p>
             <h3>Çemberimdeki Vahşi Eşekler</h3>
             <p>İçimizdeki farklı sesleri bir masalın etrafında tanımaya, kendimize ve birbirimize başka türlü bakmaya davet.</p>
+            <p>Vahşi Eşek’in kitabını yazıyorum.</p>
             <a class="text-link" href="#cemberimdeki-vahsi-esekler">Masalı keşfet <span aria-hidden="true">→</span></a>
           </article>
         </div>
@@ -393,7 +399,7 @@
     <section id="masal" class="section" aria-labelledby="masal-baslik">
       <div class="wrap">
         <div class="section-heading">
-          <h2 id="masal-baslik">Buluşmalar ve Atölyeler</h2>
+          <h2 id="masal-baslik">Buluşmalar ve Atölyeler <img class="heading-ornament" src="assets/kelebek.png" width="192" height="192" alt=""></h2>
           <p>Yetişkin ve çocuk masal atölyeleri: Çocuklarla hikâyeyi resme ve oyuna dönüştürdüğümüz, yetişkinlerle ise masalı, müziği ve sohbeti paylaştığımız buluşmalar.</p>
         </div>
         <p class="body-copy">Yeni etkinlik ve atölye tarihleri burada paylaşılacak. Davetler ve iş birlikleri için <a href="#iletisim">iletişime geçebilirsin.</a></p>

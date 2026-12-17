@@ -3,266 +3,286 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Deniz Mukaddes Türet’in kişisel sitesi. Masallar, kitaplar, yaratıcı atölyeler, müzik ve doğayla kurduğumuz bağ üzerine.">
+  <meta name="description" content="Deniz Mukaddes Türet. Kitaplar, masallar, doğa, insan, sanat, bilim ve yaratıcı buluşmalar.">
   <link rel="canonical" href="https://denizmukaddes.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:title" content="Deniz Mukaddes Türet">
+  <meta property="og:title" content="Deniz Mukaddes Türet | Doğa · İnsan · Sanat">
   <meta property="og:description" content="Doğanın bilgeliği, bilimin merakı, masalların dili…">
   <meta property="og:url" content="https://denizmukaddes.github.io/">
   <meta property="og:image" content="https://denizmukaddes.github.io/masal-enstrumanlar.jpg">
-  <title>Deniz Mukaddes Türet | Masallar, Atölyeler ve Sanat</title>
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Deniz Mukaddes Türet | Doğa · İnsan · Sanat</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f9f6ed;
-      --ink: #242721;
-      --muted: #55594f;
-      --accent: #495237;
-      --earth: #765037;
-      --line: #d9d8d0;
-      --serif: Georgia, 'Times New Roman', serif;
+      --paper:#f7f5ef; --white:#fffdf8; --ink:#26362c; --muted:#55635a;
+      --green:#294738; --deep:#203b30; --olive:#526248; --copper:#a06548;
+      --line:#d8ddd1; --pale:#e8ece1; --serif:Georgia,'Times New Roman',serif;
+      --sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 1rem/1.65 system-ui, sans-serif;
-    }
-
-    .wrap { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
-
-    .site-header { border-bottom: 1px solid var(--line); }
-
-    .site-header .wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: .5rem 1.5rem;
-      padding-block: 1rem;
-    }
-
-    a { color: var(--accent); text-underline-offset: .25em; }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
-    .site-name { color: var(--ink); font-weight: 650; text-decoration: none; }
-    .site-header nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-
-    .intro {
-      background: #343e2c;
-      color: #fff4dd;
-      padding-block: clamp(2.5rem, 7vw, 6rem);
-    }
-
-    .intro .wrap {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: center;
-      gap: clamp(2rem, 6vw, 5rem);
-    }
-
-    .intro h1 { margin-block: .55rem 1rem; }
-    .intro-motto { color: #ffe1a2; font: italic clamp(1.25rem, 2.5vw, 1.8rem)/1.35 var(--serif); }
-    .intro-description { max-width: 34ch; }
-    .intro-role { margin-top: 1rem; color: #e6e5d4; font-size: .925rem; }
-    .intro a { color: #ffe1a2; }
-    .intro-links { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.25rem; }
-    .intro-description { margin-top: 1rem; }
-    .leaf-sprig { position: relative; display: block; width: 3rem; height: 1px; background: #d2ae68; transform: rotate(-20deg); margin: .65rem 0 1.6rem; }
-    .leaf-sprig::before, .leaf-sprig::after { content: ""; position: absolute; width: 1.05rem; height: .52rem; border: 1px solid #d2ae68; border-radius: 0 90% 0 90%; }
-    .leaf-sprig::before { left: .65rem; bottom: 1px; }
-    .leaf-sprig::after { right: .5rem; top: 1px; }
-    .intro a:focus-visible { outline-color: #ffe1a2; }
-    .intro-photos { display: grid; grid-template-columns: 1.1fr .9fr; gap: .75rem; align-items: end; }
-    .intro-photos img { display: block; width: 100%; height: auto; border-radius: 1.5rem .35rem; }
-    .intro-photos img:first-child { margin-bottom: 2rem; }
-
-    main {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: start;
-      gap: clamp(2.5rem, 8vw, 6.5rem);
-      padding-block: clamp(3.5rem, 10vw, 7.5rem);
-    }
-
-    h1, h2, h3, p { margin: 0; }
-
-    h1 {
-      max-width: 10ch;
-      font: 400 clamp(2.7rem, 5.8vw, 5.15rem)/1.04 var(--serif);
-      letter-spacing: -.045em;
-    }
-
-    .about p, .content-block p, .story > p { margin-top: .8rem; max-width: 58ch; }
-    .content-block { border-top: 1px solid var(--line); padding-top: 1.5rem; }
-    .content-block h3 { color: var(--earth); margin-top: 1rem; }
-    .content-block img { display: block; width: min(100%, 20rem); height: auto; margin-top: 1rem; border-radius: .5rem; }
-    .content-block a { display: inline-block; margin-top: .65rem; }
-    :is(section, h2)[id] { scroll-margin-top: 1.25rem; }
-
-    .story {
-      padding: clamp(1.5rem, 4.5vw, 3rem);
-      border: 1px solid #d1dbd0;
-      border-radius: .75rem;
-      background: #eef2ea;
-    }
-
-    h2 { color: var(--accent); font: 400 clamp(2rem, 4vw, 3rem)/1.15 var(--serif); }
-    .story h3 { margin-top: 1rem; font-size: 1rem; }
-    .story-photos {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: .75rem;
-      margin-block: 1rem 1.5rem;
-    }
-
-    .story-photos img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: .5rem;
-    }
-
-    .story figure { margin: 1rem 0 0; }
-    .story figcaption { margin-bottom: .6rem; color: var(--muted); }
-    .story video {
-      display: block;
-      width: auto;
-      max-width: 100%;
-      max-height: 65vh;
-      height: auto;
-      border-radius: .5rem;
-      background: var(--ink);
-    }
-    .story:target, .contact:target { outline: 2px solid var(--accent); outline-offset: 5px; }
-
-    .contact {
-      grid-column: 1 / -1;
-      border-top: 1px solid var(--line);
-      padding: 1.5rem 0 .5rem;
-      scroll-margin-block-start: 1rem;
-    }
-
-    .contact-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-      gap: 1.25rem 2rem;
-      margin: 1.25rem 0 0;
-    }
-
-    .contact-list dt { color: var(--muted); font-weight: 600; }
-    .contact-list dd { margin: .15rem 0 0; overflow-wrap: anywhere; }
-
-    footer { padding-block: 1.2rem 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
-
-    @media (max-width: 45rem) {
-      main { grid-template-columns: 1fr; }
-      .intro .wrap { grid-template-columns: 1fr; }
-      .intro-photos { max-width: 32rem; }
-    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}
+    h1,h2,h3,p,figure{margin:0}
+    p+p{margin-top:.9rem}
+    a{color:inherit;text-underline-offset:.23em}
+    a:hover{text-decoration-thickness:2px}
+    a:focus-visible,video:focus-visible{outline:3px solid var(--copper);outline-offset:5px}
+    img{display:block;max-width:100%;height:auto}
+    .wrap{width:min(100% - 3rem,76rem);margin-inline:auto}
+    .skip{position:absolute;top:-5rem;left:1rem;background:var(--white);padding:.65rem 1rem;z-index:10}
+    .skip:focus{top:1rem}
+    .eyebrow{color:var(--olive);font-size:.76rem;letter-spacing:.17em;font-weight:700;text-transform:uppercase}
+    .site-header{background:var(--paper);border-bottom:1px solid var(--line)}
+    .header-inner{min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:1.25rem 2rem}
+    .brand{display:inline-flex;flex-direction:column;line-height:1.2;white-space:nowrap;text-decoration:none}
+    .brand-name{font:400 1.34rem/1.15 var(--serif);letter-spacing:-.025em}
+    .brand-tag{margin-top:.35rem;color:var(--muted);font-size:.67rem;font-weight:600;letter-spacing:.14em}
+    nav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.45rem 1.3rem;font-size:.87rem;font-weight:550}
+    nav a{text-decoration:none;padding-block:.3rem}
+    nav a:hover{text-decoration:underline}
+    .hero{padding-block:clamp(2.5rem,5.5vw,5.25rem);overflow:hidden}
+    .hero-inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr);align-items:center;gap:clamp(2.25rem,7vw,6.5rem)}
+    .hero h1{font:400 clamp(3.1rem,6.7vw,6.3rem)/.99 var(--serif);letter-spacing:-.06em;margin:.8rem 0 1.55rem;max-width:11ch}
+    .hero .motto{font:italic clamp(1.25rem,2.2vw,1.7rem)/1.4 var(--serif);color:var(--copper);max-width:30ch}
+    .hero .intro{margin-top:1.1rem;max-width:42ch;color:var(--muted)}
+    .actions{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.45rem;margin-top:1.75rem}
+    .button{display:inline-flex;align-items:center;gap:.6rem;background:var(--green);color:var(--white);padding:.8rem 1.22rem;border:1px solid var(--green);text-decoration:none;font-size:.9rem;font-weight:650;min-height:44px}
+    .button:hover{background:var(--deep);border-color:var(--deep)}
+    .text-link{display:inline-flex;align-items:center;gap:.35rem;font-weight:650;font-size:.92rem}
+    .portrait{position:relative;padding:1rem 1rem 0 0}
+    .portrait::before{content:"";position:absolute;top:0;right:0;width:82%;height:84%;background:var(--pale);border:1px solid #cdd5c7}
+    .portrait img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 42%;box-shadow:0 14px 35px #26362c13}
+    .portrait figcaption{position:relative;color:var(--muted);margin-top:.65rem;font-size:.76rem;text-align:right}
+    section[id],h2[id]{scroll-margin-top:1.5rem}
+    .section{padding-block:clamp(3.1rem,6vw,5.4rem);border-top:1px solid var(--line)}
+    .section-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:1rem 3rem;margin-bottom:2.1rem}
+    h2{font:400 clamp(2.25rem,4.2vw,3.5rem)/1.08 var(--serif);letter-spacing:-.035em}
+    h3{font:400 clamp(1.45rem,2.3vw,2.05rem)/1.23 var(--serif);letter-spacing:-.02em}
+    .section-heading p,.body-copy{color:var(--muted);max-width:58ch}
+    .book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+    .book{padding:clamp(1.6rem,3.6vw,3rem);display:flex;flex-direction:column;align-items:flex-start;min-height:18rem;border-top:4px solid var(--copper);background:var(--white);box-shadow:0 5px 22px #26362c08}
+    .book h3{margin:.8rem 0 1rem;max-width:22ch;font-size:clamp(1.75rem,3vw,2.5rem)}
+    .book p{max-width:44ch;color:var(--muted);margin:0 0 1.5rem}
+    .book .text-link{margin-top:auto}
+    .book.donkey{background:#e7ebdf;border-color:var(--olive)}
+    .feature{background:var(--deep);color:#f8f5ea;padding-block:clamp(3.5rem,7vw,6rem)}
+    .feature-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+    .feature .eyebrow{color:#c3d1ba}
+    .feature h2{margin:.7rem 0 0;max-width:15ch;font-size:clamp(2.7rem,5vw,4.4rem)}
+    .feature p{max-width:55ch;color:#edf0e4}
+    .feature .quote{border-left:2px solid #c6a67b;padding-left:1.25rem;font:italic clamp(1.25rem,2vw,1.55rem)/1.5 var(--serif);color:#ead5b5;margin-top:1.6rem}
+    .feature a{color:#ead5b5}
+    .about-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}
+    .about-visual img{width:100%;max-height:33rem;object-fit:cover;object-position:center 40%}
+    .about-visual figcaption{color:var(--muted);font-size:.8rem;margin-top:.65rem}
+    .about-grid h2{margin:.65rem 0 1.25rem}
+    .about-grid .body-copy p{max-width:63ch}
+    .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.8rem 0 0}
+    .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 40%}
+    .gallery figcaption{font-size:.79rem;color:var(--muted);margin-top:.45rem}
+    .workshop-details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:clamp(1.5rem,4vw,3.75rem);align-items:center;margin-top:2rem;background:var(--white);padding:clamp(1.25rem,3vw,2.5rem)}
+    .workshop-details h3{margin:0 0 1rem}
+    .workshop-details p{color:var(--muted)}
+    .video-panel{display:flex;align-items:center;flex-direction:column;gap:.5rem}
+    .video-panel figcaption{font-size:.85rem;font-weight:600;color:var(--muted)}
+    video{display:block;max-width:100%;width:auto;height:auto;max-height:390px;background:var(--deep)}
+    .nature{background:var(--pale);padding-block:clamp(3.1rem,6vw,5rem)}
+    .nature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 5rem}
+    .nature-grid h3{margin-bottom:.8rem}
+    .links{margin-top:1rem}
+    .links a{font-weight:600}
+    .music-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:2rem 4.5rem;align-items:center}
+    .music-layout h2{margin:0 0 1rem}
+    .music-layout img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:center 38%}
+    .contact{background:var(--deep);color:var(--white);padding-block:clamp(3.3rem,6vw,5rem)}
+    .contact h2{margin-bottom:.8rem}
+    .contact p{color:#e4ebdf}
+    .contact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;margin:2rem 0 0}
+    .contact-grid div{border-top:1px solid #657b6d;padding-top:1rem;min-width:0}
+    .contact-grid dt{font-size:.78rem;color:#bbcebc;margin-bottom:.3rem}
+    .contact-grid dd{margin:0;font-size:.9rem;overflow-wrap:anywhere}
+    .contact-grid a{color:#fffdf7}
+    footer{padding:1.35rem 0;font-size:.8rem;color:var(--muted)}
+    footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+    @media(max-width:65rem){.header-inner{align-items:flex-start;flex-direction:column;padding-block:1.2rem;gap:.85rem}nav{justify-content:flex-start}.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:48rem){.wrap{width:min(100% - 2rem,76rem)}.hero-inner,.section-heading,.feature-inner,.about-grid,.workshop-details,.music-layout,.nature-grid{grid-template-columns:1fr}.hero h1{max-width:12ch}.hero .portrait{max-width:32rem}.section-heading{align-items:start;margin-bottom:1.5rem}.book-grid{grid-template-columns:1fr}.book{min-height:0}.about-visual{order:2;max-width:30rem}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery figure:last-child{grid-column:auto}.music-layout img{max-width:30rem}.header-inner{min-height:0}.brand-name{font-size:1.3rem}nav{font-size:.84rem;gap:.2rem .9rem}.feature h2{max-width:18ch}}
+    @media(max-width:26rem){.contact-grid,.gallery{grid-template-columns:1fr}.hero h1{font-size:2.9rem}.actions{align-items:flex-start;flex-direction:column}.book{padding:1.4rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
+  <a class="skip" href="#icerik">İçeriğe geç</a>
   <header id="ana-sayfa" class="site-header">
-    <div class="wrap">
-      <a class="site-name" href="#ana-sayfa">Deniz Mukaddes Türet</a>
+    <div class="wrap header-inner">
+      <a class="brand" href="#ana-sayfa"><span class="brand-name">Deniz Mukaddes Türet</span></a>
       <nav aria-label="Ana menü">
-        <a href="#hakkimda-baslik">Hakkımda</a>
-        <a href="#kitap-baslik">Kitaplar ve Masallar</a>
-        <a href="#masal">Atölyeler</a>
+        <a href="#kitap-baslik">Kitaplar</a>
+        <a href="#cemberimdeki-vahsi-esekler">Çemberimdeki Vahşi Eşekler</a>
+        <a href="#masal">Buluşmalar</a>
+        <a href="#doga-insan">Doğa ve İnsan</a>
         <a href="#muzik">Müzik ve Sanat</a>
+        <a href="#hakkimda-baslik">Hakkımda</a>
         <a href="#iletisim">İletişim</a>
       </nav>
     </div>
   </header>
-
-  <section class="intro" aria-labelledby="ana-baslik">
-    <div class="wrap">
-      <div>
-        <span class="leaf-sprig" aria-hidden="true"></span>
-        <h1 id="ana-baslik">Deniz Mukaddes Türet</h1>
-        <p class="intro-motto">Doğanın bilgeliği, bilimin merakı, masalların dili…</p>
-        <p class="intro-description">Hoş geldin. Masallar yazıyor, müzikle anlatıyor ve doğayla kurduğumuz bağı merak ediyorum. Burada kitaplarımı ve birlikte hayal kurduğumuz atölyelerden anları paylaşıyorum.</p>
-        <div class="intro-links">
-          <a href="#kitap-baslik">Kitaplarımı keşfet</a>
-          <a href="#masal">Atölyelere göz at</a>
+  <main id="icerik">
+    <section class="hero" aria-labelledby="ana-baslik">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="eyebrow">Doğa · İnsan · Sanat</p>
+          <h1 id="ana-baslik">Deniz Mukaddes Türet</h1>
+          <p class="motto">Doğanın bilgeliği, bilimin merakı, masalların dili…</p>
+          <p class="intro">İnsanı, doğayı ve yaşamın dönüşümünü anlamaya çalışırken yazıyor, anlatıyor, araştırıyor ve müzikle buluşuyorum.</p>
+          <div class="actions">
+            <a class="button" href="#kitap-baslik">Kitaplar ve masallar <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#hakkimda-baslik">Beni tanı <span aria-hidden="true">→</span></a>
+          </div>
         </div>
-      </div>
-      <div class="intro-photos">
-        <img src="masal-enstrumanlar.jpg" width="1200" height="1600" alt="Kalimba ve ukulele ile Deniz" fetchpriority="high">
-        <img src="masal-parmak-kuklalari.jpg" width="1200" height="1600" alt="Hayvan figürlü parmak kuklalarıyla Deniz">
-      </div>
-    </div>
-  </section>
-
-  <main class="wrap">
-      <section class="about" aria-labelledby="hakkimda-baslik">
-        <h2 id="hakkimda-baslik">Hakkımda</h2>
-        <p>Ben Deniz. Merak ettiğim şeylerin peşinden bazen bir araştırmayla, bazen de bir masalla gidiyorum. Çocuk gelişimi eğitimim anlatıcılığıma eşlik ediyor. Marmara Üniversitesi’nde uzman veteriner hekim ve sorumlu yönetici olarak çalışıyorum.</p>
-        <p>İlk masalımı sekiz yaşında yazdım. Adı “Green Crocodile” idi. Bugün kendi masallarımı çocuklara ve yetişkinlere anlatıyorum. Anlatırken kalimba, ukulele ve parmak kuklalarını kullanıyor, şarkı, ritim ve oyuna yer veriyorum.</p>
-        <p>Üsküdar Mozaik Stüdyo’da yetişkinlere kendi yazdığım masalları anlattım. Kırmızı Şapka Atölyesi’nde çocuklar, dinledikleri masalı bir ressamın eşliğinde resme dönüştürdü. Ayrıca dört haftalık bir masal anlatıcılığı eğitimi verdim.</p>
-        <p>Lindy Hop dansı yapıyorum ve evimi iki kedimle paylaşıyorum.</p>
-      </section>
-
-    <section id="masal" class="story" aria-labelledby="masal-baslik">
-      <h2 id="masal-baslik">Atölyeler ve Etkinlikler</h2>
-      <p>Çocuklarla masalları resme ve oyuna dönüştürüyoruz. Yetişkinlerle ise kendi yazdığım masalları paylaşıyorum. Kırmızı Şapka Atölyesi’nde masalı müzik ve kuklalarla anlattım, çocuklar da hikâyeyi resmetti.</p>
-      <div class="story-photos">
-        <img src="masal-cocuklarla.jpg" width="1440" height="1440" alt="Çiçekli bir dekor önünde iki çocukla Deniz" decoding="async">
-        <img src="adam-olacak-cocuk.jpg" width="3060" height="4080" alt="Adam Olacak Çocuk dekoru önünde el sallayan Deniz ve bir çocuk" loading="lazy" decoding="async">
-      </div>
-      <section aria-labelledby="videolar-baslik">
-        <h3 id="videolar-baslik">Videolar</h3>
-        <figure>
-          <figcaption id="masal-ve-resim-baslik">Masal ve Resim Atölyesi</figcaption>
-          <video controls playsinline preload="metadata" width="480" height="864" aria-labelledby="masal-ve-resim-baslik">
-            <source src="masal-ve-resim-atolyesi.mp4" type="video/mp4">
-            <a href="masal-ve-resim-atolyesi.mp4">Videoyu aç</a>
-          </video>
+        <figure class="portrait">
+          <img src="masal-enstrumanlar.jpg" width="1200" height="1600" alt="Kalimba ve ukulele ile Deniz Mukaddes Türet" fetchpriority="high" decoding="async">
         </figure>
-      </section>
+      </div>
     </section>
-    <section class="content-block" aria-labelledby="kitap-baslik">
-      <h2 id="kitap-baslik">Kitaplarım ve Masallarım</h2>
-      <article>
-        <h3>Sevgili ChatGPT, Kitabın Adı Ne Olsun?</h3>
-        <p>Bir insanla yapay zekâ arasında kurulan diyaloğa odaklanan dijital kitabım.</p>
-        <a href="https://www.shopier.com/39699271">Kitabı Shopier’de incele</a>
-      </article>
+
+    <section class="section" aria-labelledby="kitap-baslik">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="kitap-baslik">Kitaplarım ve masallarım</h2>
+          <p>Yazıyla, hikâyeyle ve sorularla insanın kendisiyle ve yaşamla kurduğu ilişki üzerine düşünüyorum.</p>
+        </div>
+        <div class="book-grid">
+          <article class="book">
+            <p class="eyebrow">Dijital kitap</p>
+            <h3>Sevgili ChatGPT, Kitabın Adı Ne Olsun?</h3>
+            <p>Bir insanla yapay zekâ arasında kurulan diyaloğa odaklanan dijital kitabım.</p>
+            <a class="text-link" href="https://www.shopier.com/39699271">Shopier’de incele <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="book donkey">
+            <p class="eyebrow">Masal ve interaktif anlatım</p>
+            <h3>Çemberimdeki Vahşi Eşekler</h3>
+            <p>İçimizdeki farklı sesleri bir masalın etrafında tanımaya, kendimize ve birbirimize başka türlü bakmaya davet.</p>
+            <a class="text-link" href="#cemberimdeki-vahsi-esekler">Masalı keşfet <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
     </section>
-    <section id="muzik" class="content-block" aria-labelledby="muzik-baslik">
-      <h2 id="muzik-baslik">Müzik ve Sanat</h2>
-      <p>Kalimba, ukulele ve mızıkayı anlatılarıma katıyorum. Ritim ve hareket de masalların bir parçası. Lindy Hop dansı yapıyorum ve sokakta müzikle buluşmayı seviyorum.</p>
-      <img src="sahilde-muzik.jpg" width="3060" height="4080" alt="Sahilde gitar eşliğinde mikrofonda Deniz" loading="lazy" decoding="async">
+
+    <section id="cemberimdeki-vahsi-esekler" class="feature" aria-labelledby="esekler-baslik">
+      <div class="wrap feature-inner">
+        <div>
+          <p class="eyebrow">Yetişkinlere yönelik interaktif masal</p>
+          <h2 id="esekler-baslik">Çemberimdeki Vahşi Eşekler</h2>
+        </div>
+        <div>
+          <p>Bir çöl yolculuğu, on eşek ve kendine has sesleri olan bir çember… Kendi yazdığım bu masalda, mizah ve müzikle insanın kendi iç dünyasına ve başkalarıyla kurduğu bağa bakıyoruz.</p>
+          <p>Katılımcıların kartlar, hikâyeler ve şarkılarla anlatının parçası olduğu bir buluşma.</p>
+          <p class="quote">“Anlamak yasak, dinlemek esas.”</p>
+          <p class="links"><a href="#masal">Buluşmalar ve etkinlikler →</a></p>
+        </div>
+      </div>
     </section>
-    <section id="iletisim" class="contact" aria-labelledby="iletisim-baslik" tabindex="-1">
-      <h2 id="iletisim-baslik">İletişim</h2>
-      <p>Atölye davetleri, etkinlikler ve iş birliği önerileri için e-posta ile ulaşabilirsin.</p>
-      <dl class="contact-list">
+
+    <section class="section" id="hakkimda" aria-labelledby="hakkimda-baslik">
+      <div class="wrap about-grid">
+        <figure class="about-visual">
+          <img src="sahilde-muzik.jpg" width="3060" height="4080" alt="Sahilde gitar eşliğinde mikrofonda Deniz" loading="lazy" decoding="async">
+          <figcaption>Müzikle, sokakta ve sahilde.</figcaption>
+        </figure>
         <div>
-          <dt>Kurumsal e-posta</dt>
-          <dd><a href="mailto:deniz.turet@marmara.edu.tr">deniz.turet@marmara.edu.tr</a></dd>
+          <p class="eyebrow">Yazar · Anlatıcı · Veteriner hekim</p>
+          <h2 id="hakkimda-baslik">Hakkımda</h2>
+          <div class="body-copy">
+            <p>Ben Deniz. Merak ettiğim şeylerin peşinden bazen bir araştırmayla, bazen de bir masalla gidiyorum. Çocuk gelişimi eğitimim anlatıcılığıma eşlik ediyor. Marmara Üniversitesi’nde uzman veteriner hekim ve sorumlu yönetici olarak çalışıyorum.</p>
+            <p>İlk masalımı sekiz yaşında yazdım. Adı “Green Crocodile” idi. Bugün kendi masallarımı çocuklara ve yetişkinlere anlatıyorum. Anlatırken kalimba, ukulele, mızıka ve parmak kuklalarına; şarkı, ritim ve oyuna yer veriyorum.</p>
+            <p>Üsküdar Mozaik Stüdyo’da yetişkinlere kendi yazdığım masalları anlattım. Kırmızı Şapka Atölyesi’nde çocuklar, dinledikleri masalı bir ressamın eşliğinde resme dönüştürdü. Ayrıca dört haftalık bir masal anlatıcılığı eğitimi verdim.</p>
+            <p>Lindy Hop dansı yapıyorum ve evimi iki kedimle paylaşıyorum.</p>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section id="doga-insan" class="nature" aria-labelledby="doga-baslik">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="doga-baslik">Doğa ve insan</h2>
+          <p>Bilim, hikâye ve sanat benim için yaşamı anlamanın birbirini tamamlayan yolları.</p>
+        </div>
+        <div class="nature-grid">
+          <article>
+            <h3>Yaşam ve dönüşüm</h3>
+            <p class="body-copy">Doğayla kurduğumuz bağ, insan davranışları ve birlikte yaşam üzerine merak ettiklerim, anlattığım masallara ve yazdığım metinlere de eşlik ediyor.</p>
+          </article>
+          <article id="bilimsel-calismalar" aria-labelledby="bilim-baslik">
+            <h3 id="bilim-baslik">Bilimsel çalışmalar</h3>
+            <p class="body-copy">Veteriner hekimlik ve bilimsel araştırma, mesleki yaşamımın bir parçası. Marmara Üniversitesi’nde yürüttüğüm mesleki çalışmaların yanı sıra bilimsel yayınlarıma da burada yer vereceğim.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="masal" class="section" aria-labelledby="masal-baslik">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="masal-baslik">Buluşmalar ve atölyeler</h2>
+          <p>Çocuklarla hikâyeyi resme ve oyuna dönüştürdüğümüz, yetişkinlerle ise masalı, müziği ve sohbeti paylaştığımız buluşmalar.</p>
+        </div>
+        <p class="body-copy">Yeni etkinlik ve atölye tarihleri burada paylaşılacak. Davetler ve iş birlikleri için <a href="#iletisim">iletişime geçebilirsin.</a></p>
+        <div class="gallery">
+          <figure>
+            <img src="masal-cocuklarla.jpg" width="1440" height="1440" alt="Çiçekli bir dekor önünde iki çocukla Deniz" loading="lazy" decoding="async">
+            <figcaption>Çocuklarla masal buluşmaları</figcaption>
+          </figure>
+          <figure>
+            <img src="adam-olacak-cocuk.jpg" width="3060" height="4080" alt="Adam Olacak Çocuk dekoru önünde el sallayan Deniz ve bir çocuk" loading="lazy" decoding="async">
+            <figcaption>Adam Olacak Çocuk</figcaption>
+          </figure>
+          <figure>
+            <img src="masal-parmak-kuklalari.jpg" width="1200" height="1600" alt="Hayvan figürlü parmak kuklalarıyla Deniz" loading="lazy" decoding="async">
+            <figcaption>Masallar ve parmak kuklaları</figcaption>
+          </figure>
+        </div>
+        <div class="workshop-details">
+          <div>
+            <h3>Masal ve Resim Atölyesi</h3>
+            <p>Kırmızı Şapka Atölyesi’nde masalı müzik ve kuklalarla anlattım. Çocuklar dinledikleri masalı bir ressamın eşliğinde resme dönüştürdüler.</p>
+            <p class="links"><a href="https://www.youtube.com/@masalci_fare">YouTube’da daha fazlası ↗</a></p>
+          </div>
+          <figure class="video-panel">
+            <video controls playsinline preload="metadata" width="480" height="864" aria-label="Masal ve Resim Atölyesi videosu">
+              <source src="masal-ve-resim-atolyesi.mp4" type="video/mp4">
+              <a href="masal-ve-resim-atolyesi.mp4">Videoyu aç</a>
+            </video>
+            <figcaption>Masal ve Resim Atölyesi</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section id="muzik" class="section" aria-labelledby="muzik-baslik">
+      <div class="wrap section-heading" style="margin-bottom:0;align-items:start">
+        <h2 id="muzik-baslik">Müzik ve sanat</h2>
         <div>
-          <dt>Kişisel e-posta</dt>
-          <dd><a href="mailto:telsizgitar@gmail.com">telsizgitar@gmail.com</a></dd>
+          <p class="body-copy">Kalimba, ukulele ve mızıkayı anlatılarıma katıyorum. Ritim ve hareket de masallarımın bir parçası. Lindy Hop dansı yapıyor, sokakta müzikle buluşmayı seviyorum.</p>
+          <p class="links"><a href="https://www.instagram.com/denizmukaddes/">Instagram’da buluşalım ↗</a></p>
         </div>
-        <div>
-          <dt>YouTube</dt>
-          <dd><a href="https://www.youtube.com/@masalci_fare">@masalci_fare</a></dd>
-        </div>
-        <div>
-          <dt>Instagram</dt>
-          <dd><a href="https://www.instagram.com/denizmukaddes/">@denizmukaddes</a></dd>
-        </div>
-      </dl>
+      </div>
     </section>
   </main>
 
-  <footer class="wrap">Deniz Mukaddes Türet</footer>
+  <section id="iletisim" class="contact" aria-labelledby="iletisim-baslik">
+    <div class="wrap">
+      <h2 id="iletisim-baslik">İletişim</h2>
+      <p>Atölye davetleri, etkinlikler ve iş birliği önerileri için bana ulaşabilirsin.</p>
+      <dl class="contact-grid">
+        <div><dt>Kurumsal e-posta</dt><dd><a href="mailto:deniz.turet@marmara.edu.tr">deniz.turet@marmara.edu.tr</a></dd></div>
+        <div><dt>Kişisel e-posta</dt><dd><a href="mailto:telsizgitar@gmail.com">telsizgitar@gmail.com</a></dd></div>
+        <div><dt>YouTube</dt><dd><a href="https://www.youtube.com/@masalci_fare">@masalci_fare</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/denizmukaddes/">@denizmukaddes</a></dd></div>
+      </dl>
+    </div>
+  </section>
+  <footer><div class="wrap"><span>Deniz Mukaddes Türet</span><a href="#ana-sayfa">Yukarı çık ↑</a></div></footer>
 </body>
 </html>

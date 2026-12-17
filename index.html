@@ -163,6 +163,20 @@
     .feature-media .video-panel figcaption{font-size:.8rem;font-weight:400;color:#cbd8cb;text-align:center}
     .workshop-details{grid-template-columns:minmax(0,1fr) minmax(0,.75fr)}
     @media(max-width:48rem){.feature-media,.workshop-details{grid-template-columns:1fr}.feature-media video{max-height:360px}}
+  
+    /* Masallar: yetişkin ve çocuk kategorileri */
+    .story-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1.5rem}
+    .story-nav a{color:var(--green);font-weight:650}
+    .story-category{margin:2.2rem 0 1.1rem;font-size:clamp(1.7rem,3vw,2.4rem)}
+    .story-category + .feature-in-workshops{margin-top:1rem}
+    .feature-story-title{margin:.7rem 0 0;max-width:15ch;font:400 clamp(2rem,4vw,3.1rem)/1.08 var(--serif);letter-spacing:-.035em}
+    .child-story{background:var(--white);border-top:3px solid var(--olive);padding:clamp(1.25rem,3vw,2rem)}
+    .child-story-title{font:400 clamp(1.7rem,3vw,2.4rem)/1.15 var(--serif);margin:0 0 .8rem}
+    .story-age-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1.25rem}
+    .story-age{background:var(--pale);padding:1rem;min-width:0}
+    .story-age strong{font:400 1.45rem/1.2 var(--serif);color:var(--green)}
+    .story-age p{margin:.35rem 0 0;color:var(--muted)}
+    @media(max-width:36rem){.story-age-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -343,15 +357,20 @@
           <p>Çocuklarla hikâyeyi resme ve oyuna dönüştürdüğümüz, yetişkinlerle ise masalı, müziği ve sohbeti paylaştığımız buluşmalar.</p>
         </div>
         <p class="body-copy">Yeni etkinlik ve atölye tarihleri burada paylaşılacak. Davetler ve iş birlikleri için <a href="#iletisim">iletişime geçebilirsin.</a></p>
+        <div class="story-nav" aria-label="Masal kategorileri">
+          <a href="#yetiskinlere-masallar">Yetişkinlere Masallar ↓</a>
+          <a href="#cocuklara-masallar">Çocuklara Masallar ↓</a>
+        </div>
+        <h3 class="story-category" id="yetiskinlere-masallar">Yetişkinlere Masallar</h3>
         <section id="cemberimdeki-vahsi-esekler" class="feature feature-in-workshops" aria-labelledby="esekler-baslik">
       <div class="wrap feature-inner">
         <div>
-          <p class="eyebrow">Yetişkinlere yönelik interaktif masal</p>
-          <h2 id="esekler-baslik">Çemberimdeki Vahşi Eşekler</h2>
+          <p class="eyebrow">İnteraktif masal performansı · 60–90 dakika</p>
+          <h4 id="esekler-baslik" class="feature-story-title">Çemberimdeki Vahşi Eşekler</h4>
         </div>
         <div>
           <p>Bir çöl yolculuğu, on eşek ve kendine has sesleri olan bir çember… Kendi yazdığım bu masalda, mizah ve müzikle insanın kendi iç dünyasına ve başkalarıyla kurduğu bağa bakıyoruz.</p>
-          <p>Katılımcıların kartlar, hikâyeler ve şarkılarla anlatının parçası olduğu bir buluşma.</p>
+          <p>Bu interaktif performansta katılımcılar eşek kartlarını çeker, kısa metinleri seslendirir ve ukulele eşliğinde şarkılara katılır. Masal, mizah ve müzikle hep birlikte şekillenir.</p>
           <p class="quote">“Anırmak yasak, dinlemek esas.”</p>
           <p class="links"><a href="#masal">Buluşmalar ve etkinlikler →</a></p>
         </div>
@@ -370,7 +389,15 @@
         </div>
       </div>
     </section>
-        <h3>Çocuklarla masal atölyeleri</h3>
+        <h3 class="story-category" id="cocuklara-masallar">Çocuklara Masallar</h3>
+        <article class="child-story" aria-labelledby="parmak-izi-agaci">
+          <h4 id="parmak-izi-agaci" class="child-story-title">Parmak İzi Ağacı</h4>
+          <p class="body-copy">Masal ve resim atölyesi, çocukların yaşlarına uygun iki ayrı anlatımla.</p>
+          <div class="story-age-grid">
+            <div class="story-age"><strong>2–4 yaş</strong><p>Ebeveynli katılım</p></div>
+            <div class="story-age"><strong>6–10 yaş</strong><p>Çocuklara yönelik masal ve resim atölyesi</p></div>
+          </div>
+        </article>
         <div class="gallery">
           <figure>
             <img src="masal-cocuklarla.jpg" width="1440" height="1440" alt="Çiçekli bir dekor önünde iki çocukla Deniz" loading="lazy" decoding="async">

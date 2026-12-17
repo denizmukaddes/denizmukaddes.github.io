@@ -149,7 +149,7 @@
     .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 40%}
     .gallery figcaption{font-size:.79rem;color:var(--muted);margin-top:.45rem}
     .workshop-details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:clamp(1.5rem,4vw,3.75rem);align-items:center;margin-top:2rem;background:var(--white);padding:clamp(1.25rem,3vw,2.5rem)}
-    .workshop-details h3{margin:0 0 1rem}
+    .child-story .workshop-details{margin-top:0;padding:0;align-items:start}
     .workshop-details p{color:var(--muted)}
     .video-panel{display:flex;align-items:center;flex-direction:column;gap:.5rem}
     .video-panel figcaption{font-size:.85rem;font-weight:600;color:var(--muted)}
@@ -484,13 +484,26 @@
         <h3 class="story-category" id="cocuklara-masallar">Çocuklara Masallar</h3>
         <article class="child-story" aria-labelledby="parmak-izi-agaci">
           <h4 id="parmak-izi-agaci" class="child-story-title">Parmak İzi Ağacı</h4>
-          <p class="body-copy">Masal ve resim atölyesi, çocukların yaşlarına uygun iki ayrı anlatımla.</p>
-          <div class="story-age-grid">
-            <div class="story-age"><strong>2–4 yaş</strong><p>Ebeveynli katılım</p></div>
-            <div class="story-age"><strong>6–10 yaş</strong><p>Masal ve resim atölyesi</p></div>
+          <div class="workshop-details">
+            <div>
+              <p class="body-copy">Parmak İzi Ağacı masal ve resim atölyesi, çocukların yaşlarına uygun iki ayrı anlatımla sunuluyor.</p>
+              <p class="body-copy child-planning">Kırmızı Şapka Atölyesi’nde masalı müzik ve kuklalarla anlattım. Çocuklar dinledikleri masalı bir ressamın eşliğinde resme dönüştürdüler.</p>
+              <div class="story-age-grid">
+                <div class="story-age"><strong>2–4 yaş</strong><p>Ebeveynli katılım</p></div>
+                <div class="story-age"><strong>6–10 yaş</strong><p>Masal ve resim atölyesi</p></div>
+              </div>
+              <p class="body-copy child-planning">Süre ve katılımcı sayısını yaş grubuna göre birlikte planlayabiliriz.</p>
+              <a class="button child-invite" href="mailto:telsizgitar@gmail.com?subject=Parmak%20%C4%B0zi%20A%C4%9Fac%C4%B1%20%E2%80%93%20At%C3%B6lye%20Daveti&amp;body=Merhaba%20Deniz%20Mukaddes%2C%0A%0AParmak%20%C4%B0zi%20A%C4%9Fac%C4%B1%20masal%20ve%20resim%20at%C3%B6lyesini%20kurumumuza%20davet%20etmek%20istiyoruz.%0A%0AKurum%20ad%C4%B1%3A%20%0A%C5%9Eehir%3A%20%0A%C3%96nerilen%20tarih%3A%20%0AKat%C4%B1l%C4%B1mc%C4%B1%20say%C4%B1s%C4%B1%3A%20%0AMek%C3%A2n%20bilgisi%3A%20%0AYa%C5%9F%20grubu%20%282%E2%80%934%20%2F%206%E2%80%9310%29%3A%20%0A%0A%C4%B0leti%C5%9Fim%20bilgileri%3A%20%0A%0ATe%C5%9Fekk%C3%BCrler.">Atölyeyi kurumuma davet etmek istiyorum</a>
+              <p class="links"><a href="https://www.youtube.com/@masalci_fare/videos">YouTube kanalımdaki diğer videolar ↗</a></p>
+            </div>
+            <figure class="video-panel">
+              <video controls playsinline preload="none" poster="assets/seo/masal-ve-resim-atolyesi-kapak.webp" width="480" height="864" aria-label="Parmak İzi Ağacı atölye videosu">
+                <source src="masal-ve-resim-atolyesi.mp4" type="video/mp4">
+                <a href="masal-ve-resim-atolyesi.mp4">Videoyu aç</a>
+              </video>
+              <figcaption>Atölyeden bir kesit</figcaption>
+            </figure>
           </div>
-          <p class="body-copy child-planning">Süre ve katılımcı sayısını yaş grubuna göre birlikte planlayabiliriz.</p>
-          <a class="button child-invite" href="mailto:telsizgitar@gmail.com?subject=Parmak%20%C4%B0zi%20A%C4%9Fac%C4%B1%20%E2%80%93%20At%C3%B6lye%20Daveti&amp;body=Merhaba%20Deniz%20Mukaddes%2C%0A%0AParmak%20%C4%B0zi%20A%C4%9Fac%C4%B1%20masal%20ve%20resim%20at%C3%B6lyesini%20kurumumuza%20davet%20etmek%20istiyoruz.%0A%0AKurum%20ad%C4%B1%3A%20%0A%C5%9Eehir%3A%20%0A%C3%96nerilen%20tarih%3A%20%0AKat%C4%B1l%C4%B1mc%C4%B1%20say%C4%B1s%C4%B1%3A%20%0AMek%C3%A2n%20bilgisi%3A%20%0AYa%C5%9F%20grubu%20%282%E2%80%934%20%2F%206%E2%80%9310%29%3A%20%0A%0A%C4%B0leti%C5%9Fim%20bilgileri%3A%20%0A%0ATe%C5%9Fekk%C3%BCrler.">Atölyeyi kurumuma davet etmek istiyorum</a>
         </article>
         <div class="gallery">
           <figure>
@@ -504,20 +517,6 @@
           <figure>
             <picture><source type="image/webp" srcset="assets/seo/masal-parmak-kuklalari-480.webp 480w, assets/seo/masal-parmak-kuklalari-800.webp 800w, assets/seo/masal-parmak-kuklalari-1200.webp 1200w" sizes="(max-width: 26rem) calc(100vw - 2rem), (max-width: 48rem) 46vw, (max-width: 80rem) 31vw, 395px"><img src="masal-parmak-kuklalari.jpg" width="1200" height="1600" alt="Deniz Mukaddes, hayvan figürlü parmak kuklalarıyla" loading="lazy" decoding="async"></picture>
             <figcaption>Masallar ve parmak kuklaları</figcaption>
-          </figure>
-        </div>
-        <div class="workshop-details">
-          <div>
-            <h3>Masal ve Resim Atölyesi</h3>
-            <p>Kırmızı Şapka Atölyesi’nde masalı müzik ve kuklalarla anlattım. Çocuklar dinledikleri masalı bir ressamın eşliğinde resme dönüştürdüler.</p>
-          </div>
-          <figure class="video-panel">
-            <video controls playsinline preload="none" poster="assets/seo/masal-ve-resim-atolyesi-kapak.webp" width="480" height="864" aria-label="Masal ve Resim Atölyesi videosu">
-              <source src="masal-ve-resim-atolyesi.mp4" type="video/mp4">
-              <a href="masal-ve-resim-atolyesi.mp4">Videoyu aç</a>
-            </video>
-            <figcaption>Masal ve Resim Atölyesi</figcaption>
-            <p class="links"><a href="https://www.youtube.com/@masalci_fare/videos">YouTube kanalımdaki diğer videolar ↗</a></p>
           </figure>
         </div>
       </div>

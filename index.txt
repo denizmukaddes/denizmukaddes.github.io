@@ -570,7 +570,7 @@
             <h3>Sevgili ChatGPT, Kitabın Adı Ne Olsun?</h3>
             <p>2025’te yapay zekâya sorduğum soruları bir yıl sonra yeniden sordum. Aynı görselleri yeniden çizmesini istedim. Bu bir yılda yalnızca yapay zekâ mı değişti, yoksa ben de mi değiştim?</p>
             <p>Peki ya bu kitabın içinde sen de olsan? Bu kitap sana özel olarak düzenleniyor.</p>
-            <a class="text-link" href="https://www.shopier.com/54463594">Shopier’de incele · 250 TL <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://www.shopier.com/54463594">Shopier’de incele <span aria-hidden="true">↗</span></a>
           </article>
           <article class="book">
             <p class="eyebrow">2025 · Dijital kitap</p>

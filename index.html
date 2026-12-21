@@ -223,11 +223,12 @@
     .feature-story-title{margin:.7rem 0 0;max-width:15ch;font:400 clamp(2rem,4vw,3.1rem)/1.08 var(--serif);letter-spacing:-.035em}
     .child-story{background:#f5dec6;color:#482b1e}
     .child-story .feature-inner{
-      grid-template-areas:"title details" "video details";
-      grid-template-rows:auto 1fr;row-gap:1.5rem;
+      grid-template-areas:"title details" "art details" "art video";
+      grid-template-rows:auto auto 1fr;row-gap:1.5rem;
     }
     .child-story-heading{grid-area:title}
     .child-story-copy{grid-area:details}
+    .child-story-illustration{grid-area:art;width:min(100%,28rem)}
     .child-story .eyebrow,.child-story .links a{color:#843d25}
     .child-story p,.child-story .video-panel figcaption{color:#633e2d}
     .child-story .video-panel{grid-area:video;align-items:flex-start}
@@ -235,7 +236,7 @@
     .child-story .child-invite{background:#843d25;border-color:#843d25;color:var(--white)}
     .child-story .child-invite:hover{background:#683019;border-color:#683019}
     @media(max-width:48rem){
-      .child-story .feature-inner{grid-template-areas:"title" "details" "video";grid-template-rows:auto}
+      .child-story .feature-inner{grid-template-areas:"title" "details" "art" "video";grid-template-rows:auto}
       .child-story .video-panel{align-items:center}
     }
     .story-age-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1.25rem}
@@ -521,6 +522,9 @@
               <a class="button child-invite" href="mailto:telsizgitar@gmail.com?subject=Parmak%20%C4%B0zi%20A%C4%9Fac%C4%B1%20%E2%80%93%20At%C3%B6lye%20Daveti&amp;body=Merhaba%20Deniz%20Mukaddes%2C%0A%0AParmak%20%C4%B0zi%20A%C4%9Fac%C4%B1%20masal%20ve%20resim%20at%C3%B6lyesini%20kurumumuza%20davet%20etmek%20istiyoruz.%0A%0AKurum%20ad%C4%B1%3A%20%0A%C5%9Eehir%3A%20%0A%C3%96nerilen%20tarih%3A%20%0AKat%C4%B1l%C4%B1mc%C4%B1%20say%C4%B1s%C4%B1%3A%20%0AMek%C3%A2n%20bilgisi%3A%20%0AYa%C5%9F%20grubu%20%282%E2%80%934%20%2F%206%E2%80%9310%29%3A%20%0A%0A%C4%B0leti%C5%9Fim%20bilgileri%3A%20%0A%0ATe%C5%9Fekk%C3%BCrler.">Atölyeyi kurumuma davet etmek istiyorum</a>
               <p class="links"><a href="https://www.youtube.com/@masalci_fare/videos">YouTube kanalımdaki diğer videolar ↗</a></p>
             </div>
+            <figure class="child-story-illustration">
+              <img src="assets/parmak-izi-agaci-gorseli.jpg" width="518" height="518" alt="Renkli parmak izlerinden yaprakları olan bir ağaç ve altında el ele tutuşan insanlar" loading="lazy" decoding="async">
+            </figure>
             <figure class="video-panel">
               <video controls playsinline preload="none" poster="assets/seo/masal-ve-resim-atolyesi-kapak.webp" width="480" height="864" aria-label="Parmak İzi Ağacı Masalı Tanıtım Videosu">
                 <source src="masal-ve-resim-atolyesi.mp4" type="video/mp4">

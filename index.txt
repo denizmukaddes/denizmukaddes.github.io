@@ -106,6 +106,8 @@
     .header-inner{min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:1.25rem 2rem}
     .brand{display:inline-flex;flex-direction:column;line-height:1.2;white-space:nowrap;text-decoration:none}
     .brand-name{font:400 1.34rem/1.15 var(--serif);letter-spacing:-.025em}
+    .brand-socials{display:flex;flex-wrap:wrap;gap:.2rem .8rem;margin-top:.2rem;font-size:.75rem;color:var(--muted)}
+    .brand-socials a{display:inline-block;line-height:1.4;padding-block:.3rem;white-space:nowrap}
     .brand-tag{margin-top:.35rem;color:var(--muted);font-size:.67rem;font-weight:600;letter-spacing:.14em}
     nav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:.45rem 1.3rem;font-size:.87rem;font-weight:550}
     nav a{text-decoration:none;padding-block:.3rem}
@@ -340,7 +342,13 @@
   <a class="skip" href="#icerik">İçeriğe geç</a>
   <header id="ana-sayfa" class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#ana-sayfa"><span class="brand-name">Deniz Mukaddes Türet</span></a>
+      <div>
+        <a class="brand" href="#ana-sayfa"><span class="brand-name">Deniz Mukaddes Türet</span></a>
+        <div class="brand-socials">
+          <a href="https://www.instagram.com/masalcifare/">Instagram @masalcifare</a>
+          <a href="https://www.youtube.com/@masalci_fare">YouTube @masalci_fare</a>
+        </div>
+      </div>
       <nav aria-label="Ana menü">
         <a href="#hakkimda-baslik">Hakkımda</a>
         <a href="#masal">Buluşmalar ve Atölyeler</a>

@@ -175,9 +175,6 @@
     footer{padding:1.35rem 0;font-size:.8rem;color:var(--muted)}
     footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
     @media(max-width:65rem){.header-inner{align-items:flex-start;flex-direction:column;padding-block:1.2rem;gap:.85rem}nav{justify-content:flex-start}.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:48rem){.wrap{width:min(100% - 2rem,76rem)}.hero-inner,.section-heading,.feature-inner,.about-copy,.music-layout{grid-template-columns:1fr}.hero h1{max-width:12ch}.hero .portrait{max-width:32rem}.section-heading{align-items:start;margin-bottom:1.5rem}.book-grid{grid-template-columns:1fr}.book{min-height:0}.music-layout img{max-width:30rem}.header-inner{min-height:0}.brand-name{font-size:1.3rem}nav{font-size:.84rem;gap:.2rem .9rem}.feature h2{max-width:18ch}}
-    @media(max-width:48rem){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:26rem){.contact-grid,.gallery{grid-template-columns:1fr}.hero h1{font-size:2.9rem}.actions{align-items:flex-start;flex-direction:column}.book{padding:1.4rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
     /* Bilimsel yayınlar */
@@ -213,7 +210,6 @@
     .feature-media .video-panel{min-width:0}
     .feature-media video{width:auto;max-width:100%;height:auto;max-height:350px;object-fit:contain}
     .feature-media .video-panel figcaption{font-size:.8rem;font-weight:400;color:#cbd8cb;text-align:center}
-    @media(max-width:48rem){.feature-media{grid-template-columns:1fr}.feature-media video{max-height:360px}}
   
     /* Masallar: yetişkin ve çocuk kategorileri */
     .story-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1.5rem}
@@ -238,19 +234,11 @@
     .child-story video{width:min(100%,17rem);aspect-ratio:480/864;height:auto;max-height:none;box-shadow:0 .4rem 1.1rem #482b1e24}
     .child-story .child-invite{background:#843d25;border-color:#843d25;color:var(--white)}
     .child-story .child-invite:hover{background:#683019;border-color:#683019}
-    @media(max-width:48rem){
-      .child-story .feature-inner{grid-template-areas:"title" "details" "media";row-gap:1.5rem}
-      .child-story-media{grid-template-columns:minmax(0,1fr)}
-      .child-story-illustration{width:min(85%,20rem);justify-self:center}
-      .child-story .video-panel{margin-top:0}
-    }
     .story-age-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1.25rem}
     .story-age{border-top:1px solid #bc8868;padding:.8rem 0;min-width:0}
     .story-age strong{font:400 1.45rem/1.2 var(--serif);color:#843d25}
     .story-age p{margin:.35rem 0 0}
-    @media(max-width:36rem){.story-age-grid{grid-template-columns:1fr}}
-      picture {display:block;}
-  @media(max-width:48rem){.hero .portrait{order:-1;justify-self:center;width:min(100%,23rem,37svh)}.hero{padding-block:1.2rem}.hero-inner{gap:1.5rem}}
+    picture{display:block}
 
 
     /* Yeni içerikler: mevcut krem, yeşil ve toprak paleti */
@@ -329,35 +317,149 @@
     .card-after{border-top:1px solid var(--line);margin-top:1.75rem;padding-top:1.35rem;color:var(--muted)}
     .card-after .text-link{margin-top:.5rem;color:var(--green)}
     [hidden]{display:none!important}
+    .menu-toggle{display:none}
     @media(max-width:48rem){
-      .hero .portrait{order:-1;justify-self:center;width:min(100%,23rem,37svh)}
-      .hero-actions{flex-direction:row;align-items:stretch}
-      .hero-actions .button{flex:1 1 auto}
-      .header-inner{padding-block:.85rem;gap:.5rem}
-      nav{gap:.05rem .8rem;font-size:.78rem}
-      .donkey-experience-inner{grid-template-columns:1fr}
-      .card-frame{min-height:27rem;padding:1.1rem .9rem}
-      .donkey-card{width:min(100%,24rem)}
-      .card-actions .button{flex-grow:1;justify-content:center}
+      .wrap{width:min(100% - clamp(2rem,9vw,4rem),76rem)}
+      .site-header{position:sticky;top:0;z-index:5}
+      #icerik,section[id],h2[id],#parmak-izi-agaci{scroll-margin-top:7.5rem}
+      .header-inner{
+        display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+        min-height:0;gap:0 .65rem;padding-block:.45rem .2rem;
+      }
+      .header-identity{display:contents}
+      .brand{grid-column:1;grid-row:1;justify-self:start;white-space:normal;padding-block:.45rem}
+      .brand-name{font-size:clamp(1.2rem,5.1vw,1.52rem)}
+      .brand-socials{grid-column:1/-1;grid-row:2;gap:0 clamp(.5rem,3vw,1rem);margin:0}
+      .brand-socials a{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:.74rem}
+      .menu-toggle{
+        grid-column:2;grid-row:1;display:inline-flex;align-items:center;justify-content:center;
+        min-height:44px;gap:.45rem;padding:.45rem .65rem;border:1px solid var(--line);
+        border-radius:.5rem;background:var(--white);color:var(--green);
+        font:650 .83rem/1 var(--sans);cursor:pointer;
+      }
+      .menu-toggle-icon{width:.86rem;border-block:1px solid;position:relative;height:.55rem}
+      .menu-toggle-icon::after{content:"";position:absolute;inset:50% 0 auto;border-top:1px solid}
+      .menu-toggle[aria-expanded="true"]{background:var(--green);color:var(--white);border-color:var(--green)}
+      .site-nav{
+        grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;
+        max-height:calc(100svh - 7rem);overflow:auto;border-top:1px solid var(--line);padding:.65rem 0 .55rem;
+      }
+      .site-nav[data-collapsed]{display:none}
+      .site-nav a{
+        display:flex;align-items:center;min-height:44px;padding:.42rem .6rem;
+        background:var(--white);border:1px solid var(--line);border-radius:.45rem;
+        color:var(--green);font-size:.85rem;line-height:1.3;
+      }
+
+      .hero{padding-block:1.35rem 2rem}
+      .hero-copy{display:contents}
+      .hero-inner{
+        grid-template-columns:minmax(0,1fr) minmax(0,36%);
+        grid-template-areas:"heading portrait" "card card" "intro intro" "actions actions";
+        gap:1.15rem clamp(.65rem,3vw,1.5rem);align-items:center;
+      }
+      .hero-heading{grid-area:heading}
+      .hero-ornament{width:2rem;margin-bottom:.48rem}
+      .hero .eyebrow{font-size:.64rem;letter-spacing:.1em}
+      .hero h1{
+        max-width:none;margin:.38rem 0 .55rem;letter-spacing:-.048em;
+        font-size:clamp(2.08rem,8.65vw,3.7rem);line-height:1.01;
+        overflow-wrap:break-word;
+      }
+      .hero .motto{font-size:clamp(1.03rem,3.9vw,1.4rem);line-height:1.28}
+      .hero .portrait{grid-area:portrait;width:min(100%,15rem);padding:.4rem .4rem 0 0;justify-self:end}
+      .hero .portrait img{border-radius:.35rem}
+      .hero .intro{grid-area:intro;margin:0}
+      .card-callout{grid-area:card;width:min(100%,34rem);margin:0}
+      .card-callout + .hero-actions{
+        grid-area:actions;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:0;
+      }
+      .hero-actions .button{justify-content:center;text-align:center;padding:.58rem .45rem;line-height:1.3}
+
+      .section,.contact{padding-block:2.75rem}
+      .section-heading,.feature-inner,.about-copy,.music-layout,.book-grid{grid-template-columns:minmax(0,1fr)}
+      .section-heading{align-items:start;gap:.65rem;margin-bottom:1.35rem}
+      .about-copy,.music-layout{gap:1.4rem}
+      .about-copy figure{width:min(100%,20rem)}
+      .about-copy img,.music-layout img,.gallery img,.stage-photo img,.child-story-illustration img{border-radius:.55rem}
+      .book{min-height:0;padding:1.25rem;border-radius:0 0 .65rem .65rem}
+      .book p{margin-bottom:1rem}
+      .book .text-link{min-height:44px}
+      .publication-details summary{min-height:44px;line-height:1.4}
+      .story-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+      .story-nav a{
+        display:flex;align-items:center;justify-content:center;text-align:center;
+        min-height:44px;padding:.45rem .4rem;border:1px solid var(--line);
+        border-radius:.45rem;background:var(--pale);font-size:.84rem;line-height:1.3;text-decoration:none;
+      }
+      .feature-in-workshops{margin:1.4rem 0;padding-block:1.5rem;border-radius:.8rem}
+      .feature-in-workshops .wrap{width:calc(100% - 2rem)}
+      .feature-inner{gap:1.25rem}
+      .feature-story-title{max-width:none}
+      .event-facts{gap:0 .65rem}
+      .feature-media,.child-story-media{grid-template-columns:minmax(0,1fr);gap:1.1rem}
+      .feature-media .stage-photo{max-width:28rem}
+      .child-story .feature-inner{grid-template-areas:"title" "details" "media";row-gap:1.1rem}
+      .child-story .video-panel{margin-top:0}
+      .child-story-illustration{width:min(76%,17rem);justify-self:center}
+      .feature-media video,.child-story video,.music-layout video{
+        width:min(100%,19rem,47svh);border-radius:.55rem;
+      }
+      .child-story .video-panel figcaption,.feature-media .video-panel figcaption{max-width:30ch}
+      .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+      .gallery figure:last-child{grid-column:1/-1;width:min(100%,18rem);justify-self:center}
+
+      .donkey-experience{padding:clamp(.9rem,3.8vw,1.5rem);border-radius:.8rem}
+      .donkey-experience-inner{grid-template-columns:minmax(0,1fr);gap:.8rem}
+      .donkey-experience-copy h4{margin-bottom:.55rem}
+      #draw-card{justify-content:center;width:100%;margin-top:.8rem}
+      .card-actions .button{flex:1 1 7rem;justify-content:center;text-align:center;padding:.48rem .6rem}
+      .card-status:empty{display:none}
+      .donkey-card{width:min(100%,25rem)}
+      .card-frame{min-height:0;padding:.95rem .65rem}
+      .card-back .card-frame{min-height:12rem}
+      .deck-ears{margin-top:.45rem;gap:.3rem}
+      .deck-ears span{width:27px;height:58px}
+      .deck-ears span+span{height:66px}
+      .card-back-title{font-size:1.75rem;margin:.35rem 0}
+      .card-signature{margin-top:.75rem}
+      .card-after{margin-top:1.1rem;padding-top:.85rem}
       .contact-invites .button{flex:1 1 100%}
+      .contact-grid{gap:.4rem 1rem}
+      .contact-grid div:nth-child(-n+2){grid-column:1/-1}
+      .contact-grid div{padding-top:.55rem}
+      .contact-grid a{display:inline-flex;align-items:center;min-height:44px}
     }
-    @media(max-width:26rem){.event-facts{grid-template-columns:1fr}.hero-actions .button{flex-basis:100%}.card-frame{min-height:25rem}}
+    @media(max-width:48rem) and (max-height:32rem) and (orientation:landscape){
+      .hero{padding-block:1rem 1.5rem}
+      .hero h1{font-size:clamp(2rem,5.5vw,2.75rem)}
+      .hero .portrait{width:min(100%,8.75rem,31svh)}
+    }
+    @media(max-width:22rem){
+      .hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,34%)}
+      .hero .eyebrow{letter-spacing:.055em}
+      .card-callout-arrow{width:1.9rem;height:1.9rem}
+      .event-facts{grid-template-columns:1fr}
+    }
     @media(prefers-reduced-motion:reduce){.card-reveal{animation:none}}
 
 </style>
 </head>
-<body>
+<body id="ana-sayfa">
   <a class="skip" href="#icerik">İçeriğe geç</a>
-  <header id="ana-sayfa" class="site-header">
+  <header class="site-header">
     <div class="wrap header-inner">
-      <div>
+      <div class="header-identity">
         <a class="brand" href="#ana-sayfa"><span class="brand-name">Deniz Mukaddes Türet</span></a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>
+          <span class="menu-toggle-icon" aria-hidden="true"></span> Menü
+        </button>
         <div class="brand-socials">
           <a href="https://www.instagram.com/masalcifare/">Instagram @masalcifare</a>
           <a href="https://www.youtube.com/@masalci_fare">YouTube @masalci_fare</a>
         </div>
       </div>
-      <nav aria-label="Ana menü">
+      <nav class="site-nav" id="site-nav" aria-label="Ana menü">
         <a href="#hakkimda-baslik">Hakkımda</a>
         <a href="#masal">Buluşmalar ve Atölyeler</a>
         <a href="#kitap-baslik">Kitaplarım</a>
@@ -370,11 +472,13 @@
   <main id="icerik">
     <section class="hero" aria-labelledby="ana-baslik">
       <div class="wrap hero-inner">
-        <div>
-          <img class="hero-ornament" src="assets/hayat-agaci.png" width="192" height="192" alt="">
-          <p class="eyebrow">Doğa · İnsan · Sanat</p>
-          <h1 id="ana-baslik">Deniz Mukaddes Türet</h1>
-          <p class="motto">Doğanın bilgeliği, bilimin merakı, masalların dili…</p>
+        <div class="hero-copy">
+          <div class="hero-heading">
+            <img class="hero-ornament" src="assets/hayat-agaci.png" width="192" height="192" alt="">
+            <p class="eyebrow">Doğa · İnsan · Sanat</p>
+            <h1 id="ana-baslik">Deniz Mukaddes Türet</h1>
+            <p class="motto">Doğanın bilgeliği, bilimin merakı, masalların dili…</p>
+          </div>
           <div class="intro hero-intro">
             <p>Sekiz yaşımda ilk masalımı yazdım. Büyüdüm, veteriner hekim oldum. Hayvanları araştırırken insanı, insanı anlamaya çalışırken kendimi merak ettim.</p>
             <p>Şimdi yazıyor, araştırıyor, şarkılar söylüyor ve masallar anlatıyorum.</p>
@@ -394,7 +498,7 @@
           </div>
         </div>
         <figure class="portrait">
-          <picture><source type="image/webp" srcset="assets/seo/masal-enstrumanlar-480.webp 480w, assets/seo/masal-enstrumanlar-800.webp 800w, assets/seo/masal-enstrumanlar-1200.webp 1200w" sizes="(max-width: 48rem) calc(100vw - 3rem), (max-width: 80rem) 42vw, 500px"><img src="masal-enstrumanlar.jpg" width="1200" height="1600" alt="Deniz Mukaddes Türet, kalimba ve ukulele ile" fetchpriority="high" decoding="async"></picture>
+          <picture><source type="image/webp" srcset="assets/seo/masal-enstrumanlar-480.webp 480w, assets/seo/masal-enstrumanlar-800.webp 800w, assets/seo/masal-enstrumanlar-1200.webp 1200w" sizes="(max-width: 48rem) min(33vw, 15rem), (max-width: 80rem) 42vw, 500px"><img src="masal-enstrumanlar.jpg" width="1200" height="1600" alt="Deniz Mukaddes Türet, kalimba ve ukulele ile" fetchpriority="high" decoding="async"></picture>
         </figure>
       </div>
     </section>
@@ -403,7 +507,7 @@
     <section class="section" id="hakkimda" aria-labelledby="hakkimda-baslik">
       <div class="wrap about-copy">
         <figure>
-          <picture><source type="image/webp" srcset="assets/seo/masal-parmak-kuklalari-480.webp 480w, assets/seo/masal-parmak-kuklalari-800.webp 800w, assets/seo/masal-parmak-kuklalari-1200.webp 1200w" sizes="(max-width: 48rem) min(calc(100vw - 2rem), 30rem), (max-width: 80rem) 39vw, 480px"><img src="masal-parmak-kuklalari.jpg" width="1200" height="1600" alt="Deniz Mukaddes, hayvan figürlü parmak kuklalarıyla" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/webp" srcset="assets/seo/masal-parmak-kuklalari-480.webp 480w, assets/seo/masal-parmak-kuklalari-800.webp 800w, assets/seo/masal-parmak-kuklalari-1200.webp 1200w" sizes="(max-width: 48rem) min(calc(100vw - 2rem), 20rem), (max-width: 80rem) 39vw, 480px"><img src="masal-parmak-kuklalari.jpg" width="1200" height="1600" alt="Deniz Mukaddes, hayvan figürlü parmak kuklalarıyla" loading="lazy" decoding="async"></picture>
           <figcaption>Masallar ve parmak kuklaları</figcaption>
         </figure>
         <div>
@@ -543,11 +647,11 @@
         </article>
         <div class="gallery">
           <figure>
-            <picture><source type="image/webp" srcset="assets/seo/masal-cocuklarla-480.webp 480w, assets/seo/masal-cocuklarla-800.webp 800w, assets/seo/masal-cocuklarla-1200.webp 1200w" sizes="(max-width: 26rem) calc(100vw - 2rem), (max-width: 48rem) 46vw, (max-width: 80rem) 31vw, 395px"><img src="masal-cocuklarla.jpg" width="1440" height="1440" alt="Masal anlatıcısı Deniz Mukaddes, çiçekli dekor önünde iki çocukla" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/webp" srcset="assets/seo/masal-cocuklarla-480.webp 480w, assets/seo/masal-cocuklarla-800.webp 800w, assets/seo/masal-cocuklarla-1200.webp 1200w" sizes="(max-width: 48rem) 46vw, (max-width: 80rem) 31vw, 395px"><img src="masal-cocuklarla.jpg" width="1440" height="1440" alt="Masal anlatıcısı Deniz Mukaddes, çiçekli dekor önünde iki çocukla" loading="lazy" decoding="async"></picture>
             <figcaption>Çocuklarla masal buluşmaları</figcaption>
           </figure>
           <figure>
-            <picture><source type="image/webp" srcset="assets/seo/adam-olacak-cocuk-480.webp 480w, assets/seo/adam-olacak-cocuk-800.webp 800w, assets/seo/adam-olacak-cocuk-1200.webp 1200w" sizes="(max-width: 26rem) calc(100vw - 2rem), (max-width: 48rem) 46vw, (max-width: 80rem) 31vw, 395px"><img src="adam-olacak-cocuk.jpg" width="3060" height="4080" alt="Adam Olacak Çocuk dekoru önünde el sallayan Deniz ve bir çocuk" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/webp" srcset="assets/seo/adam-olacak-cocuk-480.webp 480w, assets/seo/adam-olacak-cocuk-800.webp 800w, assets/seo/adam-olacak-cocuk-1200.webp 1200w" sizes="(max-width: 48rem) 46vw, (max-width: 80rem) 31vw, 395px"><img src="adam-olacak-cocuk.jpg" width="3060" height="4080" alt="Adam Olacak Çocuk dekoru önünde el sallayan Deniz ve bir çocuk" loading="lazy" decoding="async"></picture>
             <figcaption>Adam Olacak Çocuk</figcaption>
           </figure>
           <figure>
@@ -690,6 +794,29 @@
     </div>
   </section>
   <footer><div class="wrap"><div class="footer-note"><p><em>Buraya beni tanımaya geldin. Umarım kendinle de biraz karşılaşmışsındır.</em></p><span>Deniz Mukaddes Türet</span></div><a href="#ana-sayfa">Yukarı çık ↑</a></div></footer>
+  <script>
+    (() => {
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.getElementById('site-nav');
+      const menuIsOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+      const setMenu = (open) => {
+        toggle.setAttribute('aria-expanded', String(open));
+        nav.toggleAttribute('data-collapsed', !open);
+      };
+
+      toggle.addEventListener('click', () => setMenu(!menuIsOpen()));
+      nav.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setMenu(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !menuIsOpen() || !toggle.offsetWidth) return;
+        setMenu(false);
+        toggle.focus();
+      });
+      setMenu(false);
+      toggle.hidden = false;
+    })();
+  </script>
   <script src="assets/kartlar/kartlar-veri.js" defer></script>
   <script src="assets/kartlar/kartlar.js" defer></script>
 </body>

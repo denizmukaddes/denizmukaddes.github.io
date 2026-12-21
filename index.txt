@@ -394,10 +394,10 @@
           <p class="eyebrow">Yazar · Masal anlatıcısı · Veteriner hekim · Müzisyen</p>
           <h2 id="hakkimda-baslik">Hakkımda</h2>
           <div class="body-copy">
-            <p>Ben Deniz Mukaddes. Merak ettiğim şeylerin peşinden bazen bir araştırmayla, bazen de bir masalla gidiyorum. Marmara Üniversitesi’nde uzman veteriner hekim ve sorumlu yönetici olarak çalışıyorum.</p>
-            <p>İlk masalımı sekiz yaşımda yazdım. Bugün masallarıma şarkılar da besteliyorum. Kendi yazdığım masalları yetişkinlere anlatırken bazen ukulelemi, bazen kalimbamı, bazen de mızıkamı elime alıyorum. Arada parmak kuklalarım da söze karışıyor.</p>
-            <p>Çocuklarla masal anlatırken çocuk gelişimi eğitimimden yararlanıyorum. Birlikte şarkı söylüyor, ritim tutuyor, oyun oynuyoruz. Masal ve resim atölyelerinde ben anlattım, çocuklar da bir ressam eşliğinde dinlediklerini çizdiler. Dört haftalık bir masal anlatıcılığı eğitimi de verdim.</p>
-            <p>LÖSEV gönüllüsüyüm. Sokak sanatçılığı belgem de var. Bir gün beni sokakta ukuleleyle görürseniz nakarata beklerim!</p>
+            <p>Ben Deniz Mukaddes. Merak ettiğim şeylerin peşinden bazen bir araştırmayla, bazen de bir masalla gidiyorum. Uzman veteriner hekim olarak çalışıyorum.</p>
+            <p>Masallarıma şarkılar da besteliyorum. Kendi yazdığım masalları yetişkinlere anlatırken bazen ukulelemi, bazen kalimbamı, bazen de mızıkamı elime alıyorum; arada parmak kuklalarım da söze karışıyor.</p>
+            <p>Çocuklarla masal anlatırken çocuk gelişimi eğitimimden yararlanıyor, birlikte şarkı söylüyor, ritim tutuyor ve oyun oynuyoruz. Dört haftalık masal anlatıcılığı eğitimi de veriyorum.</p>
+            <p>Evde bana eşlik eden iki kedim var; LÖSEV gönüllüsüyüm ve sokak sanatçılığı belgem de bulunuyor. Bir gün beni sokakta ukuleleyle görürseniz nakarata beklerim!</p>
           </div>
         </div>
       </div>

@@ -154,9 +154,6 @@
     .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.8rem 0 0}
     .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 40%}
     .gallery figcaption{font-size:.79rem;color:var(--muted);margin-top:.45rem}
-    .workshop-details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);gap:clamp(1.5rem,4vw,3.75rem);align-items:center;margin-top:2rem;background:var(--white);padding:clamp(1.25rem,3vw,2.5rem)}
-    .child-story .workshop-details{margin-top:0;padding:0;align-items:start}
-    .workshop-details p{color:var(--muted)}
     .video-panel{display:flex;align-items:center;flex-direction:column;gap:.5rem}
     .video-panel figcaption{font-size:.85rem;font-weight:600;color:var(--muted)}
     video{display:block;max-width:100%;width:auto;height:auto;max-height:390px;background:var(--deep)}
@@ -178,7 +175,7 @@
     footer{padding:1.35rem 0;font-size:.8rem;color:var(--muted)}
     footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
     @media(max-width:65rem){.header-inner{align-items:flex-start;flex-direction:column;padding-block:1.2rem;gap:.85rem}nav{justify-content:flex-start}.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:48rem){.wrap{width:min(100% - 2rem,76rem)}.hero-inner,.section-heading,.feature-inner,.about-copy,.workshop-details,.music-layout{grid-template-columns:1fr}.hero h1{max-width:12ch}.hero .portrait{max-width:32rem}.section-heading{align-items:start;margin-bottom:1.5rem}.book-grid{grid-template-columns:1fr}.book{min-height:0}.music-layout img{max-width:30rem}.header-inner{min-height:0}.brand-name{font-size:1.3rem}nav{font-size:.84rem;gap:.2rem .9rem}.feature h2{max-width:18ch}}
+    @media(max-width:48rem){.wrap{width:min(100% - 2rem,76rem)}.hero-inner,.section-heading,.feature-inner,.about-copy,.music-layout{grid-template-columns:1fr}.hero h1{max-width:12ch}.hero .portrait{max-width:32rem}.section-heading{align-items:start;margin-bottom:1.5rem}.book-grid{grid-template-columns:1fr}.book{min-height:0}.music-layout img{max-width:30rem}.header-inner{min-height:0}.brand-name{font-size:1.3rem}nav{font-size:.84rem;gap:.2rem .9rem}.feature h2{max-width:18ch}}
     @media(max-width:48rem){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:26rem){.contact-grid,.gallery{grid-template-columns:1fr}.hero h1{font-size:2.9rem}.actions{align-items:flex-start;flex-direction:column}.book{padding:1.4rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -210,22 +207,13 @@
     .stage-photo{grid-column:1/-1;width:100%}
     .stage-photo figcaption{font-size:.8rem;color:#cbd8cb;margin-top:.5rem}
   
-    /* Atölye videoları: orijinal en-boy oranlarıyla, yan yana. */
-    .workshop-details{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
-    .workshop-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
-    .workshop-videos .video-panel{min-width:0}
-    .workshop-videos video{width:auto;max-width:100%;height:auto;max-height:390px;object-fit:contain}
-    @media(max-width:48rem){.workshop-details{grid-template-columns:1fr}}
-    @media(max-width:32rem){.workshop-videos{grid-template-columns:1fr}}
-  
     /* Yetişkin masalı: daha küçük sahne fotoğrafı ve performans videosu. */
     .feature-media{grid-column:1/-1;width:min(100%,53rem);justify-self:center;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(1.25rem,3vw,2.25rem);align-items:center}
     .feature-media .stage-photo{grid-column:auto;width:100%;max-width:35rem;justify-self:center}
     .feature-media .video-panel{min-width:0}
     .feature-media video{width:auto;max-width:100%;height:auto;max-height:350px;object-fit:contain}
     .feature-media .video-panel figcaption{font-size:.8rem;font-weight:400;color:#cbd8cb;text-align:center}
-    .workshop-details{grid-template-columns:minmax(0,1fr) minmax(0,.75fr)}
-    @media(max-width:48rem){.feature-media,.workshop-details{grid-template-columns:1fr}.feature-media video{max-height:360px}}
+    @media(max-width:48rem){.feature-media{grid-template-columns:1fr}.feature-media video{max-height:360px}}
   
     /* Masallar: yetişkin ve çocuk kategorileri */
     .story-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-top:1.5rem}
@@ -233,12 +221,27 @@
     .story-category{margin:2.2rem 0 1.1rem;font-size:clamp(1.7rem,3vw,2.4rem)}
     .story-category + .donkey-experience{margin-top:1rem}
     .feature-story-title{margin:.7rem 0 0;max-width:15ch;font:400 clamp(2rem,4vw,3.1rem)/1.08 var(--serif);letter-spacing:-.035em}
-    .child-story{background:var(--white);border-top:3px solid var(--olive);padding:clamp(1.25rem,3vw,2rem)}
-    .child-story-title{font:400 clamp(1.7rem,3vw,2.4rem)/1.15 var(--serif);margin:0 0 .8rem}
+    .child-story{background:#f5dec6;color:#482b1e}
+    .child-story .feature-inner{
+      grid-template-areas:"title details" "video details";
+      grid-template-rows:auto 1fr;row-gap:1.5rem;
+    }
+    .child-story-heading{grid-area:title}
+    .child-story-copy{grid-area:details}
+    .child-story .eyebrow,.child-story .links a{color:#843d25}
+    .child-story p,.child-story .video-panel figcaption{color:#633e2d}
+    .child-story .video-panel{grid-area:video;align-items:flex-start}
+    .child-story video{width:min(100%,13.5rem);aspect-ratio:480/864;height:auto;max-height:none}
+    .child-story .child-invite{background:#843d25;border-color:#843d25;color:var(--white)}
+    .child-story .child-invite:hover{background:#683019;border-color:#683019}
+    @media(max-width:48rem){
+      .child-story .feature-inner{grid-template-areas:"title" "details" "video";grid-template-rows:auto}
+      .child-story .video-panel{align-items:center}
+    }
     .story-age-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1.25rem}
-    .story-age{background:var(--pale);padding:1rem;min-width:0}
-    .story-age strong{font:400 1.45rem/1.2 var(--serif);color:var(--green)}
-    .story-age p{margin:.35rem 0 0;color:var(--muted)}
+    .story-age{border-top:1px solid #bc8868;padding:.8rem 0;min-width:0}
+    .story-age strong{font:400 1.45rem/1.2 var(--serif);color:#843d25}
+    .story-age p{margin:.35rem 0 0}
     @media(max-width:36rem){.story-age-grid{grid-template-columns:1fr}}
       picture {display:block;}
   @media(max-width:48rem){.hero .portrait{order:-1;justify-self:center;width:min(100%,23rem,37svh)}.hero{padding-block:1.2rem}.hero-inner{gap:1.5rem}}
@@ -277,7 +280,6 @@
     .gallery img[src="masal-cocuklarla.jpg"]{aspect-ratio:1}
     .gallery img[src="adam-olacak-cocuk.jpg"]{aspect-ratio:3/4}
     .feature-media video{width:min(100%,262.5px);aspect-ratio:636/848;height:auto;max-height:none}
-    .workshop-videos video,.workshop-details video{width:min(100%,216.66px);aspect-ratio:480/864;height:auto;max-height:none}
     .event-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem;margin:1.6rem 0 1.5rem}
     .event-facts div{padding:.75rem 0;border-top:1px solid #66796b;min-width:0}
     .event-facts dt{color:#bbcebc;font-size:.77rem;font-weight:600}
@@ -503,10 +505,13 @@
       </div>
     </section>
         <h3 class="story-category" id="cocuklara-masallar">Çocuklara Masallar</h3>
-        <article class="child-story" aria-labelledby="parmak-izi-agaci">
-          <h4 id="parmak-izi-agaci" class="child-story-title">Parmak İzi Ağacı Masalı</h4>
-          <div class="workshop-details">
-            <div>
+        <article class="feature feature-in-workshops child-story" aria-labelledby="parmak-izi-agaci">
+          <div class="wrap feature-inner">
+            <div class="child-story-heading">
+              <p class="eyebrow">Masal ve resim atölyesi</p>
+              <h4 id="parmak-izi-agaci" class="feature-story-title">Parmak İzi Ağacı Masalı</h4>
+            </div>
+            <div class="child-story-copy">
               <p class="body-copy">Kendi yazdığım özgün masal <cite>Parmak İzi Ağacı</cite> etrafında kurgulanan bu masal ve resim atölyesi, çocukların yaş gruplarına uygun iki farklı anlatımla sunuluyor. Müzik ve kuklalar eşliğinde dinledikleri hikâyeyi çocuklar bir ressamın rehberliğinde resme dönüştürüyor.</p>
               <div class="story-age-grid">
                 <div class="story-age"><strong>2–4 yaş</strong><p>Ebeveynli katılım</p></div>

@@ -493,7 +493,7 @@
             <span class="card-callout-arrow" aria-hidden="true"></span>
           </a>
           <div class="actions hero-actions">
-            <a class="button" href="https://www.youtube.com/watch?v=X9HQeDb62nw">Bir masal dinle</a>
+            <a class="button" href="https://www.youtube.com/watch?v=X9HQeDb62nw" target="_blank" rel="noopener noreferrer">Bir masal dinle</a>
             <a class="button button-outline" href="#kitap-baslik">Kitaplarımı keşfet</a>
           </div>
         </div>
@@ -818,6 +818,296 @@
     })();
   </script>
   <script src="assets/kartlar/kartlar-veri.js" defer></script>
-  <script src="assets/kartlar/kartlar.js" defer></script>
+  <script>
+  // Kart verisi yüklendikten sonra paylaşım ve indirme düğmelerini hazırla.
+  document.addEventListener('DOMContentLoaded', () => {
+    (() => {
+      'use strict';
+      const cards = window.ESEK_KARTLARI;
+      if (!Array.isArray(cards) || !cards.length) return;
+      const $ = id => document.getElementById(id);
+      const draw = $('draw-card');
+      const share = $('share-card');
+      const download = $('download-card');
+      const card = $('chosen-card');
+      const back = $('card-back');
+      const status = $('card-status');
+      const handle = '@masalcifare';
+      const canonical = 'https://denizmukaddes.github.io/';
+      let deck = [], current = null, sharedFile = null;
+      let sequence = 0, fileUrl;
+
+      const actions = $('card-actions');
+      const linkButton = document.createElement('button');
+      linkButton.id = 'share-card-link';
+      linkButton.type = 'button';
+      linkButton.style.cssText = 'flex-basis:100%;background:none;border:0;cursor:pointer;color:var(--green);font:inherit;font-size:.9rem;min-height:44px;text-decoration:underline;text-underline-offset:.2em';
+      actions.append(linkButton);
+
+      const preview = new Image();
+      preview.id = 'card-preview';
+      preview.hidden = true;
+      preview.style.cssText = 'width:min(100%,19rem);margin:.8rem auto;-webkit-touch-callout:default';
+      $('share-fallback').after(preview);
+
+      for (const face of [card, back]) {
+        const link = document.createElement('a');
+        link.href = 'https://www.instagram.com/masalcifare/';
+        link.textContent = handle;
+        link.style.cssText = 'display:block;color:var(--green);font-size:.88rem;font-weight:600;margin-top:.25rem';
+        if (face === back) link.tabIndex = -1;
+        face.querySelector('.card-signature').after(link);
+      }
+
+      function shuffledDeck(excludeFirst) {
+        const result = cards.slice();
+        for (let i = result.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [result[i], result[j]] = [result[j], result[i]];
+        }
+        if (result.length > 1 && result[0].id === excludeFirst) {
+          [result[0], result[1]] = [result[1], result[0]];
+        }
+        return result;
+      }
+
+      const storageKey = 'deniz-esek-destesi-v1';
+
+      function saveDeck() {
+        try {
+          sessionStorage.setItem(storageKey, JSON.stringify({
+            current: current?.id,
+            remaining: deck.map(c => c.id)
+          }));
+        } catch (_) {}
+      }
+
+      function restoreDeck() {
+        try {
+          const saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+          const chosen = cards.find(c => c.id === saved?.current);
+          if (!chosen || !Array.isArray(saved.remaining)) return;
+          deck = saved.remaining.map(id => cards.find(c => c.id === id)).filter(Boolean);
+          reveal(chosen, false);
+        } catch (_) {}
+      }
+
+      function setStatus(text) {
+        status.textContent = text;
+      }
+
+      function linkFor(c) {
+        return canonical + '#esek-karti-' + encodeURIComponent(c.id);
+      }
+
+      function filename(c) {
+        return 'masalcifare-' + c.id + '.png';
+      }
+
+      async function prepareFile(c, token) {
+        share.disabled = true;
+        share.setAttribute('aria-busy', 'true');
+        share.textContent = 'Görsel hazırlanıyor…';
+        download.hidden = true;
+        let timer;
+        try {
+          const blob = await Promise.race([
+            renderImage(c, token),
+            new Promise((_, reject) => { timer = setTimeout(reject, 15000); })
+          ]);
+          if (token !== sequence) return;
+          if (!blob) throw new Error('PNG oluşturulamadı');
+          fileUrl = URL.createObjectURL(blob);
+          download.href = fileUrl;
+          download.removeAttribute('aria-disabled');
+          download.hidden = false;
+          try {
+            const file = new File([blob], filename(c), { type: 'image/png' });
+            if (typeof navigator.share === 'function' && navigator.canShare?.({files:[file]})) {
+              sharedFile = file;
+            }
+          } catch (_) { /* Dosya paylaşımı olmasa da görsel açılabilir. */ }
+          share.textContent = sharedFile ? 'Kartımı paylaş' : 'Görseli aç';
+          if (!sharedFile && !status.textContent) {
+            setStatus('Görseli açıp üzerine basılı tutarak kaydetmeyi veya paylaşmayı deneyebilirsin.');
+          }
+        } catch (_) {
+          if (token !== sequence) return;
+          share.textContent = 'Tekrar dene';
+          setStatus('Görsel hazırlanamadı. Tekrar deneyebilir veya kart bağlantısını kullanabilirsin.');
+        } finally {
+          clearTimeout(timer);
+          if (token === sequence) {
+            share.disabled = false;
+            share.removeAttribute('aria-busy');
+          }
+        }
+      }
+
+      async function renderImage(c, token) {
+        const img = new Image();
+        img.src = 'assets/kartlar/' + c.id + '.png';
+        await img.decode();
+        if (token !== sequence) return;
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        ctx.scale(canvas.width / 1080, canvas.height / 1920);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#203b30';
+        ctx.font = 'bold 36px Arial, sans-serif';
+        ctx.fillText(handle, 540, 1660);
+        return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      }
+
+      function reveal(c, animate = true) {
+        current = c;
+        sharedFile = null;
+        preview.hidden = true;
+        preview.removeAttribute('src');
+        share.removeAttribute('aria-expanded');
+        linkButton.textContent = typeof navigator.share === 'function'
+          ? 'Bağlantıyı paylaş' : 'Bağlantıyı kopyala';
+        const token = ++sequence;
+        $('card-name').textContent = c.name;
+        const image = $('card-illustration');
+        image.alt = c.art;
+        image.src = 'assets/kartlar/' + c.id + '-resim.png';
+        $('card-quote').textContent = '“' + c.quote + '”';
+        $('card-question').textContent = c.question;
+        card.style.setProperty('--card-bg', c.theme);
+        card.style.setProperty('--card-accent', c.accent);
+        if (fileUrl) URL.revokeObjectURL(fileUrl);
+        fileUrl = null;
+        download.removeAttribute('href');
+        download.setAttribute('aria-disabled', 'true');
+        download.download = filename(c);
+        back.hidden = true;
+        card.hidden = false;
+        $('card-actions').hidden = false;
+        $('share-fallback').hidden = true;
+        draw.textContent = 'Başka bir eşek seç';
+        setStatus('');
+        card.classList.remove('card-reveal');
+        if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          void card.offsetWidth;
+          card.classList.add('card-reveal');
+        }
+        prepareFile(c, token);
+        saveDeck();
+      }
+
+      draw.addEventListener('click', () => {
+        if (!deck.length) deck = shuffledDeck(current?.id);
+        reveal(deck.shift());
+      });
+
+      function toggleImage() {
+        if (preview.hidden) {
+          preview.alt = current.name + ' – ' + current.quote + ' ' + current.question;
+          preview.src = fileUrl;
+          preview.hidden = false;
+          share.textContent = 'Görseli kapat';
+          setStatus('Görsele basılı tutarak kaydetmeyi veya paylaşmayı deneyebilirsin.');
+        } else {
+          preview.hidden = true;
+          share.textContent = 'Görseli aç';
+          setStatus('');
+        }
+        share.setAttribute('aria-expanded', String(!preview.hidden));
+      }
+
+      async function shareCard() {
+        if (!current || share.disabled) return;
+        if (!fileUrl) {
+          setStatus('');
+          return prepareFile(current, ++sequence);
+        }
+        if (!sharedFile) return toggleImage();
+        const token = sequence;
+        try {
+          // Tek dokunuşla yalnızca PNG dosyasını gönder.
+          await navigator.share({files:[sharedFile]});
+          if (token === sequence) setStatus('Kart paylaşım menüsüne gönderildi.');
+        } catch (e) {
+          if (token !== sequence) return;
+          if (e.name === 'AbortError') {
+            setStatus('Paylaşım tamamlanmadı. Kartı indirip telefonundan da paylaşabilirsin.');
+            return;
+          }
+          sharedFile = null;
+          toggleImage();
+          setStatus('Paylaşım menüsü açılamadı. Aşağıdaki görsele basılı tutmayı veya kartı indirmeyi dene.');
+        }
+      }
+
+      async function shareLink() {
+        if (!current) return;
+        const token = sequence;
+        const url = linkFor(current);
+        $('share-fallback').hidden = true;
+        if (typeof navigator.share === 'function') {
+          try {
+            await navigator.share({title:current.name, text:current.question + ' · ' + handle, url});
+            if (token === sequence) setStatus('Bağlantı paylaşım menüsüne gönderildi.');
+            return;
+          } catch (e) {
+            if (token !== sequence) return;
+            if (e.name === 'AbortError') {
+              setStatus('Bağlantı paylaşımı tamamlanmadı.');
+              return;
+            }
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          if (token === sequence) setStatus('Kart bağlantısı kopyalandı. Mesajına yapıştırabilirsin.');
+        } catch (_) {
+          if (token !== sequence) return;
+          $('share-fallback').hidden = false;
+          $('share-link').value = url;
+          $('share-link').focus();
+          $('share-link').select();
+          setStatus('Aşağıdaki kart bağlantısını kopyalayabilirsin.');
+        }
+      }
+
+      share.addEventListener('click', shareCard);
+      linkButton.addEventListener('click', shareLink);
+
+      download.addEventListener('click', () => {
+        if (download.hasAttribute('href')) {
+          setStatus('Kartın indirmeye hazır.');
+        }
+      });
+
+      function openSharedCard() {
+        const prefix = '#esek-karti-';
+        if (!location.hash.startsWith(prefix)) return;
+        let id;
+        try {
+          id = decodeURIComponent(location.hash.slice(prefix.length));
+        } catch (_) { return; }
+        const c = cards.find(item => item.id === id);
+        if (!c) return;
+        deck = shuffledDeck().filter(item => item.id !== id);
+        reveal(c, false);
+        requestAnimationFrame(() =>
+          $('esek-kartlari').scrollIntoView({block:'start'})
+        );
+      }
+
+      if (location.hash.startsWith('#esek-karti-')) {
+        openSharedCard();
+      } else {
+        restoreDeck();
+      }
+
+      addEventListener('hashchange', openSharedCard);
+    })();
+  }, {once: true});
+  </script>
 </body>
 </html>
